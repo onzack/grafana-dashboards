@@ -147,10 +147,10 @@
         {
           "datasource": {
             "type": "loki",
-            "uid": "${DS_LOKI}"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum(count_over_time({$filter_falco_logs,priority=~\"$priority\"}[$__range]))",
+          "expr": "sum(count_over_time($falco_logs | priority=~\"$priority\" [$__range]))",
           "hide": false,
           "queryType": "instant",
           "refId": "B"
@@ -218,10 +218,10 @@
         {
           "datasource": {
             "type": "loki",
-            "uid": "${DS_LOKI}"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum by (source) (count_over_time({$filter_falco_logs,priority=~\"$priority\"}[$__range]))",
+          "expr": "sum by (source) (count_over_time($falco_logs | priority=~\"$priority\" [$__range]))",
           "hide": false,
           "legendFormat": "{{source}}",
           "queryType": "range",
@@ -290,10 +290,10 @@
         {
           "datasource": {
             "type": "loki",
-            "uid": "${DS_LOKI}"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum by (priority) (count_over_time({$filter_falco_logs,priority=~\"$priority\"}[$__range]))",
+          "expr": "sum by (priority) (count_over_time($falco_logs | priority=~\"$priority\" [$__range]))",
           "hide": false,
           "legendFormat": "{{priority}}",
           "queryType": "range",
@@ -362,10 +362,10 @@
         {
           "datasource": {
             "type": "loki",
-            "uid": "${DS_LOKI}"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum by (rule) (count_over_time({$filter_falco_logs,priority=~\"$priority\"}[$__range]))",
+          "expr": "sum by (rule) (count_over_time($falco_logs | priority=~\"$priority\" [$__range]))",
           "hide": false,
           "legendFormat": "{{rule}}",
           "queryType": "range",
@@ -469,10 +469,10 @@
         {
           "datasource": {
             "type": "loki",
-            "uid": "${DS_LOKI}"
+            "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "sum by (priority) (count_over_time({$filter_falco_logs,priority=~\"$priority\"}[1m]))",
+          "expr": "sum by (priority) (count_over_time($falco_logs | priority=~\"$priority\" [1m]))",
           "legendFormat": "{{priority}}",
           "queryType": "range",
           "refId": "A",
@@ -484,7 +484,6 @@
     },
     {
       "datasource": {
-        "default": false,
         "type": "loki",
         "uid": "${datasource}"
       },
@@ -557,11 +556,11 @@
         {
           "datasource": {
             "type": "loki",
-            "uid": "${DS_LOKI}"
+            "uid": "${datasource}"
           },
           "direction": "backward",
           "editorMode": "code",
-          "expr": "sum by (k8s_pod_name,k8s_ns) (\r\n  count_over_time({$filter_falco_logs,priority=~\"$priority\",priority!=\"Debug\"} \r\n    | logfmt | __error__ = \"\" \r\n    | container!=\"host\", k8s_pod_name!=\"<NA>\" \r\n    | label_format k8s_pod_name=`{{ .k8s_pod_name | replace \")\" \"\" }}`[$__range]   # Replace \")\" in pod name with \"\"\r\n  )\r\n)",
+          "expr": "sum by (k8s_pod_name,k8s_ns_name) (\r\n  count_over_time($falco_logs | priority=~\"$priority\" | priority!=\"Debug\"\r\n    | __error__ = \"\"\r\n    | k8s_pod_name!=\"<NA>\", k8s_pod_name!=\"\"\r\n    | label_format k8s_pod_name=`{{ .k8s_pod_name | replace \")\" \"\" }}`[$__range]   # Replace \")\" in pod name with \"\"\r\n  )\r\n)",
           "hide": false,
           "legendFormat": "",
           "queryType": "range",
@@ -574,7 +573,7 @@
           },
           "direction": "backward",
           "editorMode": "code",
-          "expr": "sum by (k8smeta_pod_name,k8smeta_ns_name) (\r\n  count_over_time({$filter_falco_logs,priority=~\"$priority\",priority!=\"Debug\"} \r\n    | logfmt | __error__ = \"\" \r\n    | container!=\"host\", k8smeta_pod_name!=\"<NA>\" \r\n    | label_format k8smeta_pod_name=`{{ .k8smeta_pod_name | replace \")\" \"\" }}`[$__range]   # Replace \")\" in pod name with \"\"\r\n  )\r\n)",
+          "expr": "sum by (k8smeta_pod_name,k8smeta_ns_name) (\r\n  count_over_time($falco_logs | priority=~\"$priority\" | priority!=\"Debug\"\r\n    | __error__ = \"\"\r\n    | k8smeta_pod_name!=\"<NA>\", k8smeta_pod_name!=\"\"\r\n    | label_format k8smeta_pod_name=`{{ .k8smeta_pod_name | replace \")\" \"\" }}`[$__range]   # Replace \")\" in pod name with \"\"\r\n  )\r\n)",
           "hide": false,
           "legendFormat": "",
           "queryType": "range",
@@ -620,17 +619,22 @@
             "includeByName": {},
             "indexByName": {
               "Time": 0,
-              "Value #B": 3,
-              "k8s_ns": 1,
-              "k8s_pod_name": 2
+              "k8s_ns_name": 1,
+              "k8smeta_ns_name": 1,
+              "k8s_pod_name": 2,
+              "k8smeta_pod_name": 2,
+              "Value #A": 3,
+              "Value #B": 3
             },
             "renameByName": {
               "Last *": "Rule Violations",
               "Total": "Rule Violations",
+              "Value #A": "Rule Violations",
               "Value #B": "Rule Violations",
-              "k8s_ns": "Namespace",
-              "k8s_pod": "Pod",
-              "k8s_pod_name": "Pod"
+              "k8s_ns_name": "Namespace",
+              "k8smeta_ns_name": "Namespace",
+              "k8s_pod_name": "Pod",
+              "k8smeta_pod_name": "Pod"
             }
           }
         }
@@ -650,7 +654,7 @@
         {
           "datasource": {
             "type": "loki",
-            "uid": "${DS_LOKI}"
+            "uid": "${datasource}"
           },
           "fieldConfig": {
             "defaults": {},
@@ -681,7 +685,7 @@
                 "type": "loki",
                 "uid": "${datasource}"
               },
-              "expr": "{from=\"falcosidekick\",priority=~\"$priority\"} |~ \"(?i)$searchpattern\"\n| line_format `{{ if eq .priority \"Emergency\" }} ❌ {{ else if eq .priority \"Alert\" }} ❌ {{ else if eq .priority \"Critical\" }} ❌ {{ else if eq .priority \"Error\" }} 🔴 {{ else if eq .priority \"Warning\" }} 🟠 {{ else if eq .priority \"Notice\" }} 🟡 {{ else if eq .priority \"Informational\" }} 🔵 {{ else if eq .priority \"Debug\" }} 🟣 {{__line__}} {{else}} ⚪ {{end}} {{__line__}}`",
+              "expr": "$falco_logs | priority=~\"$priority\" |~ \"(?i)$searchpattern\"\n| label_format namespace=`{{ if and .k8s_ns_name (ne .k8s_ns_name \"<NA>\") }}{{ .k8s_ns_name }}{{ else if and .k8smeta_ns_name (ne .k8smeta_ns_name \"<NA>\") }}{{ .k8smeta_ns_name }}{{ end }}`\n| label_format pod=`{{ if and .k8s_pod_name (ne .k8s_pod_name \"<NA>\") }}{{ .k8s_pod_name }}{{ else if and .k8smeta_pod_name (ne .k8smeta_pod_name \"<NA>\") }}{{ .k8smeta_pod_name }}{{ end }}`\n| label_format container=`{{ if and .container_name (ne .container_name \"<NA>\") }}{{ .container_name }}{{ end }}`\n| line_format `{{ if eq .priority \"Emergency\" }} ❌ {{ else if eq .priority \"Alert\" }} ❌ {{ else if eq .priority \"Critical\" }} ❌ {{ else if eq .priority \"Error\" }} 🔴 {{ else if eq .priority \"Warning\" }} 🟠 {{ else if eq .priority \"Notice\" }} 🟡 {{ else if eq .priority \"Informational\" }} 🔵 {{ else if eq .priority \"Debug\" }} 🟣 {{__line__}} {{else}} ⚪ {{end}} {{__line__}}`",
               "queryType": "range",
               "refId": "A"
             }
@@ -715,45 +719,90 @@
       },
       {
         "current": {
-          "text": "from=\"falcosidekick\"",
-          "value": "from=\"falcosidekick\""
+          "text": "Falcosidekick",
+          "value": "{from=\"falcosidekick\"} | logfmt"
         },
-        "description": "LogQL filter to get only Falco logs.",
-        "hide": 2,
+        "description": "Where the Falco alerts come from. Falcosidekick: pushed by Falcosidekick to Loki. Falco stdout (JSON): Falco json_output collected from the pod logs by OTel - works with Loki and ClickHouse (Cerberus).",
         "includeAll": false,
-        "name": "filter_falco_logs",
+        "label": "Log source",
+        "name": "falco_logs",
         "options": [
           {
             "selected": true,
-            "text": "from=\"falcosidekick\"",
-            "value": "from=\"falcosidekick\""
+            "text": "Falcosidekick",
+            "value": "{from=\"falcosidekick\"} | logfmt"
+          },
+          {
+            "selected": false,
+            "text": "Falco stdout (JSON)",
+            "value": "{namespace=\"falco\"} |= `\"rule\":` | container=\"falco\" | json priority=\"priority\" | json rule=\"rule\" | json source=\"source\" | json output=\"output\" | json k8s_pod_name=\"output_fields[\\\"k8s.pod.name\\\"]\" | json k8s_ns_name=\"output_fields[\\\"k8s.ns.name\\\"]\" | json k8smeta_pod_name=\"output_fields[\\\"k8smeta.pod.name\\\"]\" | json k8smeta_ns_name=\"output_fields[\\\"k8smeta.ns.name\\\"]\" | json container_name=\"output_fields[\\\"container.name\\\"]\" | line_format `{{.output}}`"
           }
         ],
-        "query": "from=\"falcosidekick\"",
+        "query": "Falcosidekick : {from=\"falcosidekick\"} | logfmt,Falco stdout (JSON) : {namespace=\"falco\"} |= `\"rule\":` | container=\"falco\" | json priority=\"priority\" | json rule=\"rule\" | json source=\"source\" | json output=\"output\" | json k8s_pod_name=\"output_fields[\\\"k8s.pod.name\\\"]\" | json k8s_ns_name=\"output_fields[\\\"k8s.ns.name\\\"]\" | json k8smeta_pod_name=\"output_fields[\\\"k8smeta.pod.name\\\"]\" | json k8smeta_ns_name=\"output_fields[\\\"k8smeta.ns.name\\\"]\" | json container_name=\"output_fields[\\\"container.name\\\"]\" | line_format `{{.output}}`",
         "type": "custom"
       },
       {
-        "current": {},
-        "datasource": {
-          "type": "loki",
-          "uid": "${DS_LOKI}"
+        "current": {
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
         },
-        "definition": "",
         "includeAll": true,
         "label": "Priority",
         "multi": true,
         "name": "priority",
-        "options": [],
-        "query": {
-          "label": "priority",
-          "refId": "LokiVariableQueryEditor-VariableQuery",
-          "stream": "{$filter_falco_logs}",
-          "type": 1
-        },
-        "refresh": 2,
-        "regex": "",
-        "sort": 1,
-        "type": "query"
+        "options": [
+          {
+            "selected": true,
+            "text": "All",
+            "value": "$__all"
+          },
+          {
+            "selected": false,
+            "text": "Emergency",
+            "value": "Emergency"
+          },
+          {
+            "selected": false,
+            "text": "Alert",
+            "value": "Alert"
+          },
+          {
+            "selected": false,
+            "text": "Critical",
+            "value": "Critical"
+          },
+          {
+            "selected": false,
+            "text": "Error",
+            "value": "Error"
+          },
+          {
+            "selected": false,
+            "text": "Warning",
+            "value": "Warning"
+          },
+          {
+            "selected": false,
+            "text": "Notice",
+            "value": "Notice"
+          },
+          {
+            "selected": false,
+            "text": "Informational",
+            "value": "Informational"
+          },
+          {
+            "selected": false,
+            "text": "Debug",
+            "value": "Debug"
+          }
+        ],
+        "query": "Emergency,Alert,Critical,Error,Warning,Notice,Informational,Debug",
+        "type": "custom"
       },
       {
         "current": {
@@ -817,7 +866,7 @@
   "timezone": "",
   "title": "Falco",
   "uid": "ozk-flc-mon",
-  "version": 12,
+  "version": 13,
   "weekStart": "",
   "id": null
 }
