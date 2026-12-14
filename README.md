@@ -101,6 +101,21 @@ This dashboard gives a good overview of the events and performance of Velero.
 
 - [Velero](https://velero.io)
 
+## PVC Autoresizer Monitoring
+
+![ONZACK PVC Autoresizer Monitoring](docs/onzack-pvc-autoresizer-monitoring.png)
+
+[pvc-autoresizer](https://github.com/topolvm/pvc-autoresizer) automatically expands PersistentVolumeClaims when they run out of free space. This dashboard shows whether the controller is running, which PVCs were resized or hit their `resize.topolvm.io/storage_limit`, and how space usage and capacity of each volume developed over time. Resize and limit-reached events can be shown as annotations on the graphs.
+
+- [Download from grafana.com](https://grafana.com/grafana/dashboards/26210)
+- [Download from github.com](https://github.com/onzack/grafana-dashboards/blob/main/grafana/pvc-autoresizer/onzack-pvc-autoresizer-monitoring.json)
+
+### Prerequisites
+
+- [pvc-autoresizer](https://github.com/topolvm/pvc-autoresizer) with its metrics scraped by Prometheus (for example via a ServiceMonitor)
+- Kubelet volume stats (`kubelet_volume_stats_*`) scraped by Prometheus
+- [kube-state-metrics](https://github.com/kubernetes/kube-state-metrics) for the `Exclude CSI drivers` filter
+
 ## Systemd Monitoring
 
 ![ONZACK Systemd Monitoring](docs/onzack-systemd-monitoring.png)
