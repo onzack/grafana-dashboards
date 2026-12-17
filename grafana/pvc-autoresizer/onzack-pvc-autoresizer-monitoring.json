@@ -2,8 +2,8 @@
   "__inputs": [
     {
       "name": "DS_PROMETHEUS",
-      "label": "Prometheus",
-      "description": "Prometheus that scrapes pvc-autoresizer and kubelet",
+      "label": "prometheus",
+      "description": "",
       "type": "datasource",
       "pluginId": "prometheus",
       "pluginName": "Prometheus"
@@ -15,13 +15,13 @@
       "type": "grafana",
       "id": "grafana",
       "name": "Grafana",
-      "version": "10.4.0"
+      "version": "13.2.0"
     },
     {
       "type": "datasource",
       "id": "prometheus",
       "name": "Prometheus",
-      "version": "1.0.0"
+      "version": "13.1.7"
     },
     {
       "type": "panel",
@@ -54,38 +54,50 @@
         "hide": true,
         "iconColor": "rgba(0, 211, 255, 1)",
         "name": "Annotations & Alerts",
+        "target": {
+          "limit": 100,
+          "matchAny": false,
+          "tags": [],
+          "type": "dashboard"
+        },
         "type": "dashboard"
       },
       {
         "datasource": {
           "type": "prometheus",
-          "uid": "${DS_PROMETHEUS}"
+          "uid": "${datasource}"
         },
         "enable": true,
         "hide": false,
         "iconColor": "#73BF69",
         "name": "Resizes",
-        "expr": "sum by (namespace, persistentvolumeclaim) ((label_replace(increase(pvcautoresizer_success_resize_total{exported_namespace!=\"\", exported_namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[2m]), \"namespace\", \"$1\", \"exported_namespace\", \"(.+)\") or increase(pvcautoresizer_success_resize_total{exported_namespace=\"\", namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[2m]))) > 0",
-        "step": "1m",
-        "titleFormat": "PVC resized",
-        "textFormat": "{{namespace}}/{{persistentvolumeclaim}}",
         "tagKeys": "persistentvolumeclaim",
+        "target": {
+          "expr": "sum by (namespace, persistentvolumeclaim) ((label_replace(increase(pvcautoresizer_success_resize_total{exported_namespace!=\"\", exported_namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[2m]), \"namespace\", \"$1\", \"exported_namespace\", \"(.+)\") or increase(pvcautoresizer_success_resize_total{exported_namespace=\"\", namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[2m]))) > 0",
+          "interval": "1m",
+          "refId": "Anno"
+        },
+        "textFormat": "{{namespace}}/{{persistentvolumeclaim}}",
+        "titleFormat": "PVC resized",
         "useValueForTime": false
       },
       {
         "datasource": {
           "type": "prometheus",
-          "uid": "${DS_PROMETHEUS}"
+          "uid": "${datasource}"
         },
         "enable": true,
         "hide": false,
         "iconColor": "#FF9830",
         "name": "Limit reached",
-        "expr": "sum by (namespace, persistentvolumeclaim) ((label_replace(increase(pvcautoresizer_limit_reached_total{exported_namespace!=\"\", exported_namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[2m]), \"namespace\", \"$1\", \"exported_namespace\", \"(.+)\") or increase(pvcautoresizer_limit_reached_total{exported_namespace=\"\", namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[2m]))) > 0",
-        "step": "1m",
-        "titleFormat": "Storage limit reached",
-        "textFormat": "{{namespace}}/{{persistentvolumeclaim}}",
         "tagKeys": "persistentvolumeclaim",
+        "target": {
+          "expr": "sum by (namespace, persistentvolumeclaim) ((label_replace(increase(pvcautoresizer_limit_reached_total{exported_namespace!=\"\", exported_namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[2m]), \"namespace\", \"$1\", \"exported_namespace\", \"(.+)\") or increase(pvcautoresizer_limit_reached_total{exported_namespace=\"\", namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[2m]))) > 0",
+          "interval": "1m",
+          "refId": "Anno"
+        },
+        "textFormat": "{{namespace}}/{{persistentvolumeclaim}}",
+        "titleFormat": "Storage limit reached",
         "useValueForTime": false
       }
     ]
@@ -94,22 +106,23 @@
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
-  "id": null,
   "links": [
     {
-      "title": "pvc-autoresizer",
-      "type": "link",
+      "asDropdown": false,
       "icon": "external link",
+      "includeVars": false,
+      "keepTime": false,
+      "tags": [],
       "targetBlank": true,
-      "url": "https://github.com/topolvm/pvc-autoresizer",
-      "tooltip": "Project on GitHub"
+      "title": "pvc-autoresizer",
+      "tooltip": "Project on GitHub",
+      "type": "link",
+      "url": "https://github.com/topolvm/pvc-autoresizer"
     }
   ],
+  "liveNow": false,
   "panels": [
     {
-      "type": "row",
-      "id": 1,
-      "title": "Controller",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -117,64 +130,42 @@
         "x": 0,
         "y": 0
       },
-      "panels": []
+      "id": 19,
+      "title": "Controller",
+      "type": "row"
     },
     {
-      "type": "stat",
-      "id": 2,
-      "title": "Controller status",
-      "description": "Running if the resize loop ran in the last 5 minutes.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "${datasource}"
       },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 0,
-        "y": 1
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "expr": "sum(changes(pvcautoresizer_loop_seconds_total[5m])) or vector(0)",
-          "legendFormat": "",
-          "refId": "A",
-          "range": false,
-          "instant": true,
-          "editorMode": "code"
-        }
-      ],
+      "description": "Running if the resize loop ran in the last 5 minutes.",
       "fieldConfig": {
         "defaults": {
-          "unit": "none",
-          "decimals": 0,
           "color": {
             "mode": "thresholds"
           },
+          "decimals": 0,
           "mappings": [
             {
-              "type": "value",
               "options": {
                 "0": {
-                  "text": "Stalled",
-                  "color": "#F2495C"
+                  "color": "#F2495C",
+                  "text": "Stalled"
                 }
-              }
+              },
+              "type": "value"
             },
             {
-              "type": "range",
               "options": {
                 "from": 1,
-                "to": 1000000000000.0,
                 "result": {
-                  "text": "Running",
-                  "color": "#73BF69"
-                }
-              }
+                  "color": "#73BF69",
+                  "text": "Running"
+                },
+                "to": 1000000000000
+              },
+              "type": "range"
             }
           ],
           "thresholds": {
@@ -182,24 +173,31 @@
             "steps": [
               {
                 "color": "#F2495C",
-                "value": null
+                "value": 0
               },
               {
                 "color": "#73BF69",
                 "value": 1
               }
             ]
-          }
+          },
+          "unit": "none"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 1
+      },
+      "id": 2,
       "options": {
         "colorMode": "background",
         "graphMode": "none",
         "justifyMode": "center",
-        "textMode": "value",
         "orientation": "auto",
-        "wideLayout": true,
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -207,17 +205,56 @@
           "fields": "",
           "values": false
         },
-        "showPercentChange": false
-      }
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.2.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum(changes(pvcautoresizer_loop_seconds_total[5m])) or vector(0)",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Controller status",
+      "type": "stat"
     },
     {
-      "type": "stat",
-      "id": 3,
-      "title": "Successful resizes",
-      "description": "PVC expansions in the selected time range.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "${datasource}"
+      },
+      "description": "PVC expansions in the selected time range.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": 0
+              },
+              {
+                "color": "#73BF69",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 4,
@@ -225,51 +262,13 @@
         "x": 4,
         "y": 1
       },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "expr": "round(sum((label_replace(increase(pvcautoresizer_success_resize_total{exported_namespace!=\"\", exported_namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__range]), \"namespace\", \"$1\", \"exported_namespace\", \"(.+)\") or increase(pvcautoresizer_success_resize_total{exported_namespace=\"\", namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__range])))) or vector(0)",
-          "legendFormat": "",
-          "refId": "A",
-          "range": false,
-          "instant": true,
-          "editorMode": "code"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "decimals": 0,
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "text",
-                "value": null
-              },
-              {
-                "color": "#73BF69",
-                "value": 1
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
+      "id": 3,
       "options": {
         "colorMode": "background",
         "graphMode": "none",
         "justifyMode": "center",
-        "textMode": "value",
         "orientation": "auto",
-        "wideLayout": true,
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -277,17 +276,56 @@
           "fields": "",
           "values": false
         },
-        "showPercentChange": false
-      }
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.2.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "round(sum((label_replace(increase(pvcautoresizer_success_resize_total{exported_namespace!=\"\", exported_namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__range]), \"namespace\", \"$1\", \"exported_namespace\", \"(.+)\") or increase(pvcautoresizer_success_resize_total{exported_namespace=\"\", namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__range])))) or vector(0)",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Successful resizes",
+      "type": "stat"
     },
     {
-      "type": "stat",
-      "id": 4,
-      "title": "Failed resizes",
-      "description": "Expansions that failed in the selected time range.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "${datasource}"
+      },
+      "description": "Expansions that failed in the selected time range.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#73BF69",
+                "value": 0
+              },
+              {
+                "color": "#F2495C",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 4,
@@ -295,51 +333,13 @@
         "x": 8,
         "y": 1
       },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "expr": "round(sum((label_replace(increase(pvcautoresizer_failed_resize_total{exported_namespace!=\"\", exported_namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__range]), \"namespace\", \"$1\", \"exported_namespace\", \"(.+)\") or increase(pvcautoresizer_failed_resize_total{exported_namespace=\"\", namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__range])))) or vector(0)",
-          "legendFormat": "",
-          "refId": "A",
-          "range": false,
-          "instant": true,
-          "editorMode": "code"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "decimals": 0,
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#73BF69",
-                "value": null
-              },
-              {
-                "color": "#F2495C",
-                "value": 1
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
+      "id": 4,
       "options": {
         "colorMode": "background",
         "graphMode": "none",
         "justifyMode": "center",
-        "textMode": "value",
         "orientation": "auto",
-        "wideLayout": true,
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -347,17 +347,56 @@
           "fields": "",
           "values": false
         },
-        "showPercentChange": false
-      }
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.2.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "round(sum((label_replace(increase(pvcautoresizer_failed_resize_total{exported_namespace!=\"\", exported_namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__range]), \"namespace\", \"$1\", \"exported_namespace\", \"(.+)\") or increase(pvcautoresizer_failed_resize_total{exported_namespace=\"\", namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__range])))) or vector(0)",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Failed resizes",
+      "type": "stat"
     },
     {
-      "type": "stat",
-      "id": 5,
-      "title": "Limit reached",
-      "description": "Times a PVC needed to grow but was already at resize.topolvm.io/storage_limit.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "${datasource}"
+      },
+      "description": "Times a PVC needed to grow but was already at resize.topolvm.io/storage_limit.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#73BF69",
+                "value": 0
+              },
+              {
+                "color": "#FF9830",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 4,
@@ -365,51 +404,13 @@
         "x": 12,
         "y": 1
       },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "expr": "round(sum((label_replace(increase(pvcautoresizer_limit_reached_total{exported_namespace!=\"\", exported_namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__range]), \"namespace\", \"$1\", \"exported_namespace\", \"(.+)\") or increase(pvcautoresizer_limit_reached_total{exported_namespace=\"\", namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__range])))) or vector(0)",
-          "legendFormat": "",
-          "refId": "A",
-          "range": false,
-          "instant": true,
-          "editorMode": "code"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "decimals": 0,
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#73BF69",
-                "value": null
-              },
-              {
-                "color": "#FF9830",
-                "value": 1
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
+      "id": 5,
       "options": {
         "colorMode": "background",
         "graphMode": "none",
         "justifyMode": "center",
-        "textMode": "value",
         "orientation": "auto",
-        "wideLayout": true,
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -417,17 +418,56 @@
           "fields": "",
           "values": false
         },
-        "showPercentChange": false
-      }
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.2.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "round(sum((label_replace(increase(pvcautoresizer_limit_reached_total{exported_namespace!=\"\", exported_namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__range]), \"namespace\", \"$1\", \"exported_namespace\", \"(.+)\") or increase(pvcautoresizer_limit_reached_total{exported_namespace=\"\", namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__range])))) or vector(0)",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Limit reached",
+      "type": "stat"
     },
     {
-      "type": "stat",
-      "id": 6,
-      "title": "Metrics fetch errors",
-      "description": "Failed requests to Prometheus / Metrics API. Resizing pauses while these occur.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "${datasource}"
+      },
+      "description": "Failed requests to Prometheus / Metrics API. Resizing pauses while these occur.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#73BF69",
+                "value": 0
+              },
+              {
+                "color": "#F2495C",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 4,
@@ -435,51 +475,13 @@
         "x": 16,
         "y": 1
       },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "expr": "round(sum(increase(pvcautoresizer_metrics_client_fail_total[$__range]))) or vector(0)",
-          "legendFormat": "",
-          "refId": "A",
-          "range": false,
-          "instant": true,
-          "editorMode": "code"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "decimals": 0,
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#73BF69",
-                "value": null
-              },
-              {
-                "color": "#F2495C",
-                "value": 1
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
+      "id": 6,
       "options": {
         "colorMode": "background",
         "graphMode": "none",
         "justifyMode": "center",
-        "textMode": "value",
         "orientation": "auto",
-        "wideLayout": true,
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -487,17 +489,56 @@
           "fields": "",
           "values": false
         },
-        "showPercentChange": false
-      }
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.2.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "round(sum(increase(pvcautoresizer_metrics_client_fail_total[$__range]))) or vector(0)",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Metrics fetch errors",
+      "type": "stat"
     },
     {
-      "type": "stat",
-      "id": 7,
-      "title": "Kube API errors",
-      "description": "Failed requests to kube-apiserver.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "${datasource}"
+      },
+      "description": "Failed requests to kube-apiserver.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#73BF69",
+                "value": 0
+              },
+              {
+                "color": "#F2495C",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 4,
@@ -505,51 +546,13 @@
         "x": 20,
         "y": 1
       },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "expr": "round(sum(increase(pvcautoresizer_kubernetes_client_fail_total[$__range]))) or vector(0)",
-          "legendFormat": "",
-          "refId": "A",
-          "range": false,
-          "instant": true,
-          "editorMode": "code"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "decimals": 0,
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#73BF69",
-                "value": null
-              },
-              {
-                "color": "#F2495C",
-                "value": 1
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
+      "id": 7,
       "options": {
         "colorMode": "background",
         "graphMode": "none",
         "justifyMode": "center",
-        "textMode": "value",
         "orientation": "auto",
-        "wideLayout": true,
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -557,17 +560,52 @@
           "fields": "",
           "values": false
         },
-        "showPercentChange": false
-      }
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.2.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "round(sum(increase(pvcautoresizer_kubernetes_client_fail_total[$__range]))) or vector(0)",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Kube API errors",
+      "type": "stat"
     },
     {
-      "type": "stat",
-      "id": 8,
-      "title": "PVCs monitored",
-      "description": "PVCs reporting kubelet volume stats.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "${datasource}"
+      },
+      "description": "PVCs reporting kubelet volume stats.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#5794F2",
+                "value": 0
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 4,
@@ -575,47 +613,13 @@
         "x": 0,
         "y": 5
       },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "expr": "count(max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))))) or vector(0)",
-          "legendFormat": "",
-          "refId": "A",
-          "range": false,
-          "instant": true,
-          "editorMode": "code"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "decimals": 0,
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#5794F2",
-                "value": null
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
+      "id": 8,
       "options": {
         "colorMode": "value",
         "graphMode": "none",
         "justifyMode": "center",
-        "textMode": "value",
         "orientation": "auto",
-        "wideLayout": true,
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -623,17 +627,56 @@
           "fields": "",
           "values": false
         },
-        "showPercentChange": false
-      }
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.2.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "count(max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))))) or vector(0)",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "PVCs monitored",
+      "type": "stat"
     },
     {
-      "type": "stat",
-      "id": 9,
-      "title": "PVCs above $usage_warn%",
-      "description": "PVCs whose used space is above the warning level chosen at the top.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "${datasource}"
+      },
+      "description": "PVCs whose used space is above the warning level chosen at the top.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#73BF69",
+                "value": 0
+              },
+              {
+                "color": "#FF9830",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 4,
@@ -641,51 +684,13 @@
         "x": 6,
         "y": 5
       },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "expr": "count(max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_used_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))) / (kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\"))))) * 100 > $usage_warn) or vector(0)",
-          "legendFormat": "",
-          "refId": "A",
-          "range": false,
-          "instant": true,
-          "editorMode": "code"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "decimals": 0,
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#73BF69",
-                "value": null
-              },
-              {
-                "color": "#FF9830",
-                "value": 1
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
+      "id": 9,
       "options": {
         "colorMode": "value",
         "graphMode": "none",
         "justifyMode": "center",
-        "textMode": "value",
         "orientation": "auto",
-        "wideLayout": true,
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -693,52 +698,47 @@
           "fields": "",
           "values": false
         },
-        "showPercentChange": false
-      }
-    },
-    {
-      "type": "stat",
-      "id": 10,
-      "title": "Fullest PVC",
-      "description": "Highest space usage of any selected PVC.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
       },
-      "gridPos": {
-        "h": 4,
-        "w": 6,
-        "x": 12,
-        "y": 5
-      },
+      "pluginVersion": "13.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "${datasource}"
           },
-          "expr": "max((kubelet_volume_stats_used_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))) / (kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\"))))) * 100",
-          "legendFormat": "",
-          "refId": "A",
-          "range": false,
+          "editorMode": "code",
+          "expr": "count(max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_used_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))) / (kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\"))))) * 100 > $usage_warn) or vector(0)",
           "instant": true,
-          "editorMode": "code"
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
         }
       ],
+      "title": "PVCs above $usage_warn%",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "description": "Highest space usage of any selected PVC.",
       "fieldConfig": {
         "defaults": {
-          "unit": "percent",
-          "decimals": null,
           "color": {
             "mode": "thresholds"
           },
-          "mappings": [],
+          "max": 100,
+          "min": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
                 "color": "#73BF69",
-                "value": null
+                "value": 0
               },
               {
                 "color": "#FADE2A",
@@ -753,17 +753,24 @@
                 "value": 90
               }
             ]
-          }
+          },
+          "unit": "percent"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 5
+      },
+      "id": 10,
       "options": {
         "colorMode": "value",
         "graphMode": "none",
         "justifyMode": "center",
-        "textMode": "value",
         "orientation": "auto",
-        "wideLayout": true,
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -771,17 +778,51 @@
           "fields": "",
           "values": false
         },
-        "showPercentChange": false
-      }
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.2.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max((kubelet_volume_stats_used_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))) / (kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\"))))) * 100",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Fullest PVC",
+      "type": "stat"
     },
     {
-      "type": "stat",
-      "id": 11,
-      "title": "Total capacity",
-      "description": "Sum of capacity of the selected PVCs.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "${datasource}"
+      },
+      "description": "Sum of capacity of the selected PVCs.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#B877D9",
+                "value": 0
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 4,
@@ -789,47 +830,13 @@
         "x": 18,
         "y": 5
       },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "expr": "sum(max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\"))))))",
-          "legendFormat": "",
-          "refId": "A",
-          "range": false,
-          "instant": true,
-          "editorMode": "code"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "bytes",
-          "decimals": null,
-          "color": {
-            "mode": "thresholds"
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#B877D9",
-                "value": null
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
+      "id": 11,
       "options": {
         "colorMode": "value",
         "graphMode": "none",
         "justifyMode": "center",
-        "textMode": "value",
         "orientation": "auto",
-        "wideLayout": true,
+        "percentChangeColorMode": "standard",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -837,13 +844,29 @@
           "fields": "",
           "values": false
         },
-        "showPercentChange": false
-      }
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "pluginVersion": "13.2.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum(max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\"))))))",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Total capacity",
+      "type": "stat"
     },
     {
-      "type": "row",
-      "id": 12,
-      "title": "Resize activity",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -851,80 +874,50 @@
         "x": 0,
         "y": 9
       },
-      "panels": []
+      "id": 20,
+      "title": "Resize activity",
+      "type": "row"
     },
     {
-      "type": "timeseries",
-      "id": 13,
-      "title": "Resize events",
-      "description": "Expansion outcomes per interval.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "${datasource}"
       },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 0,
-        "y": 10
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "expr": "sum((label_replace(increase(pvcautoresizer_success_resize_total{exported_namespace!=\"\", exported_namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__rate_interval]), \"namespace\", \"$1\", \"exported_namespace\", \"(.+)\") or increase(pvcautoresizer_success_resize_total{exported_namespace=\"\", namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__rate_interval])))",
-          "legendFormat": "Succeeded",
-          "refId": "A",
-          "range": true,
-          "instant": false,
-          "editorMode": "code"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "expr": "sum((label_replace(increase(pvcautoresizer_failed_resize_total{exported_namespace!=\"\", exported_namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__rate_interval]), \"namespace\", \"$1\", \"exported_namespace\", \"(.+)\") or increase(pvcautoresizer_failed_resize_total{exported_namespace=\"\", namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__rate_interval])))",
-          "legendFormat": "Failed",
-          "refId": "B",
-          "range": true,
-          "instant": false,
-          "editorMode": "code"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "expr": "sum((label_replace(increase(pvcautoresizer_limit_reached_total{exported_namespace!=\"\", exported_namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__rate_interval]), \"namespace\", \"$1\", \"exported_namespace\", \"(.+)\") or increase(pvcautoresizer_limit_reached_total{exported_namespace=\"\", namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__rate_interval])))",
-          "legendFormat": "Limit reached",
-          "refId": "C",
-          "range": true,
-          "instant": false,
-          "editorMode": "code"
-        }
-      ],
+      "description": "Expansion outcomes per interval.",
       "fieldConfig": {
         "defaults": {
-          "unit": "none",
           "color": {
             "mode": "palette-classic"
           },
           "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
             "drawStyle": "bars",
-            "lineInterpolation": "smooth",
-            "lineWidth": 2,
             "fillOpacity": 80,
             "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
             "showPoints": "never",
+            "showValues": false,
             "spanNulls": true,
-            "barAlignment": 0,
-            "axisBorderShow": false,
             "stacking": {
-              "mode": "normal",
-              "group": "A"
+              "group": "A",
+              "mode": "normal"
             },
             "thresholdsStyle": {
               "mode": "off"
@@ -935,10 +928,11 @@
             "steps": [
               {
                 "color": "#73BF69",
-                "value": null
+                "value": 0
               }
             ]
-          }
+          },
+          "unit": "none"
         },
         "overrides": [
           {
@@ -950,8 +944,8 @@
               {
                 "id": "color",
                 "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#73BF69"
+                  "fixedColor": "#73BF69",
+                  "mode": "fixed"
                 }
               }
             ]
@@ -965,8 +959,8 @@
               {
                 "id": "color",
                 "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#F2495C"
+                  "fixedColor": "#F2495C",
+                  "mode": "fixed"
                 }
               }
             ]
@@ -980,87 +974,116 @@
               {
                 "id": "color",
                 "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#FF9830"
+                  "fixedColor": "#FF9830",
+                  "mode": "fixed"
                 }
               }
             ]
           }
         ]
       },
-      "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true,
-          "calcs": []
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "desc"
-        }
-      }
-    },
-    {
-      "type": "timeseries",
-      "id": 14,
-      "title": "Client errors",
-      "description": "Failed requests from the controller. Non-zero metrics errors mean resizing is paused.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
       "gridPos": {
         "h": 8,
         "w": 12,
-        "x": 12,
+        "x": 0,
         "y": 10
       },
+      "id": 13,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "13.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "${datasource}"
           },
-          "expr": "sum(increase(pvcautoresizer_metrics_client_fail_total[$__rate_interval]))",
-          "legendFormat": "Metrics source",
-          "refId": "A",
-          "range": true,
+          "editorMode": "code",
+          "expr": "sum((label_replace(increase(pvcautoresizer_success_resize_total{exported_namespace!=\"\", exported_namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__rate_interval]), \"namespace\", \"$1\", \"exported_namespace\", \"(.+)\") or increase(pvcautoresizer_success_resize_total{exported_namespace=\"\", namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__rate_interval])))",
           "instant": false,
-          "editorMode": "code"
+          "legendFormat": "Succeeded",
+          "range": true,
+          "refId": "A"
         },
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "${datasource}"
           },
-          "expr": "sum(increase(pvcautoresizer_kubernetes_client_fail_total[$__rate_interval]))",
-          "legendFormat": "Kube API",
-          "refId": "B",
-          "range": true,
+          "editorMode": "code",
+          "expr": "sum((label_replace(increase(pvcautoresizer_failed_resize_total{exported_namespace!=\"\", exported_namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__rate_interval]), \"namespace\", \"$1\", \"exported_namespace\", \"(.+)\") or increase(pvcautoresizer_failed_resize_total{exported_namespace=\"\", namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__rate_interval])))",
           "instant": false,
-          "editorMode": "code"
+          "legendFormat": "Failed",
+          "range": true,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum((label_replace(increase(pvcautoresizer_limit_reached_total{exported_namespace!=\"\", exported_namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__rate_interval]), \"namespace\", \"$1\", \"exported_namespace\", \"(.+)\") or increase(pvcautoresizer_limit_reached_total{exported_namespace=\"\", namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__rate_interval])))",
+          "instant": false,
+          "legendFormat": "Limit reached",
+          "range": true,
+          "refId": "C"
         }
       ],
+      "title": "Resize events",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "description": "Failed requests from the controller. Non-zero metrics errors mean resizing is paused.",
       "fieldConfig": {
         "defaults": {
-          "unit": "none",
           "color": {
             "mode": "palette-classic"
           },
           "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
             "drawStyle": "bars",
-            "lineInterpolation": "smooth",
-            "lineWidth": 2,
             "fillOpacity": 80,
             "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
             "showPoints": "never",
+            "showValues": false,
             "spanNulls": true,
-            "barAlignment": 0,
-            "axisBorderShow": false,
             "stacking": {
-              "mode": "none",
-              "group": "A"
+              "group": "A",
+              "mode": "none"
             },
             "thresholdsStyle": {
               "mode": "off"
@@ -1071,10 +1094,11 @@
             "steps": [
               {
                 "color": "#73BF69",
-                "value": null
+                "value": 0
               }
             ]
-          }
+          },
+          "unit": "none"
         },
         "overrides": [
           {
@@ -1086,8 +1110,8 @@
               {
                 "id": "color",
                 "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#F2495C"
+                  "fixedColor": "#F2495C",
+                  "mode": "fixed"
                 }
               }
             ]
@@ -1101,31 +1125,65 @@
               {
                 "id": "color",
                 "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#B877D9"
+                  "fixedColor": "#B877D9",
+                  "mode": "fixed"
                 }
               }
             ]
           }
         ]
       },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 10
+      },
+      "id": 14,
       "options": {
         "legend": {
+          "calcs": [],
           "displayMode": "list",
           "placement": "bottom",
-          "showLegend": true,
-          "calcs": []
+          "showLegend": true
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "pluginVersion": "13.2.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum(increase(pvcautoresizer_metrics_client_fail_total[$__rate_interval]))",
+          "instant": false,
+          "legendFormat": "Metrics source",
+          "range": true,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "sum(increase(pvcautoresizer_kubernetes_client_fail_total[$__rate_interval]))",
+          "instant": false,
+          "legendFormat": "Kube API",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "title": "Client errors",
+      "type": "timeseries"
     },
     {
-      "type": "row",
-      "id": 15,
-      "title": "Volumes",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -1133,67 +1191,63 @@
         "x": 0,
         "y": 18
       },
-      "panels": []
+      "id": 21,
+      "title": "Volumes",
+      "type": "row"
     },
     {
-      "type": "timeseries",
-      "id": 16,
-      "title": "Space used",
-      "description": "Used space per PVC. Dips are resizes (capacity grew).",
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "${datasource}"
       },
-      "gridPos": {
-        "h": 9,
-        "w": 12,
-        "x": 0,
-        "y": 19
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "expr": "max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_used_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))) / (kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\"))))) * 100",
-          "legendFormat": "{{namespace}}/{{persistentvolumeclaim}}",
-          "refId": "A",
-          "range": true,
-          "instant": false,
-          "editorMode": "code"
-        }
-      ],
+      "description": "Used space per PVC. Dips are resizes (capacity grew).",
       "fieldConfig": {
         "defaults": {
-          "unit": "percent",
           "color": {
             "mode": "palette-classic"
           },
           "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
             "drawStyle": "line",
-            "lineInterpolation": "smooth",
-            "lineWidth": 2,
             "fillOpacity": 8,
             "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
             "showPoints": "never",
+            "showValues": false,
             "spanNulls": true,
-            "barAlignment": 0,
-            "axisBorderShow": false,
             "stacking": {
-              "mode": "none",
-              "group": "A"
+              "group": "A",
+              "mode": "none"
             },
             "thresholdsStyle": {
               "mode": "area"
             }
           },
+          "max": 100,
+          "min": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
                 "color": "transparent",
-                "value": null
+                "value": 0
               },
               {
                 "color": "#FF9830",
@@ -1205,35 +1259,109 @@
               }
             ]
           },
-          "min": 0,
-          "max": 100
+          "unit": "percent"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 19
+      },
+      "id": 16,
       "options": {
         "legend": {
-          "displayMode": "table",
-          "placement": "bottom",
-          "showLegend": true,
           "calcs": [
             "lastNotNull",
             "max"
-          ]
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "desc"
         }
-      }
+      },
+      "pluginVersion": "13.2.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_used_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))) / (kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\"))))) * 100",
+          "instant": false,
+          "legendFormat": "{{namespace}}/{{persistentvolumeclaim}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Space used",
+      "type": "timeseries"
     },
     {
-      "type": "timeseries",
-      "id": 17,
-      "title": "Capacity",
-      "description": "PVC size over time. Each step up is a resize.",
       "datasource": {
         "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
+        "uid": "${datasource}"
+      },
+      "description": "PVC size over time. Each step up is a resize.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 8,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "showValues": false,
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#73BF69",
+                "value": 0
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 9,
@@ -1241,227 +1369,68 @@
         "x": 12,
         "y": 19
       },
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "expr": "max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))))",
-          "legendFormat": "{{namespace}}/{{persistentvolumeclaim}}",
-          "refId": "A",
-          "range": true,
-          "instant": false,
-          "editorMode": "code"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "bytes",
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "drawStyle": "line",
-            "lineInterpolation": "stepAfter",
-            "lineWidth": 2,
-            "fillOpacity": 8,
-            "gradientMode": "opacity",
-            "showPoints": "never",
-            "spanNulls": true,
-            "barAlignment": 0,
-            "axisBorderShow": false,
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#73BF69",
-                "value": null
-              }
-            ]
-          },
-          "min": 0
-        },
-        "overrides": []
-      },
+      "id": 17,
       "options": {
         "legend": {
-          "displayMode": "table",
-          "placement": "bottom",
-          "showLegend": true,
           "calcs": [
             "lastNotNull"
-          ]
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
         },
         "tooltip": {
+          "hideZeros": false,
           "mode": "multi",
           "sort": "desc"
         }
-      }
-    },
-    {
-      "type": "table",
-      "id": 18,
-      "title": "PVC overview",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
       },
-      "description": "Current state of each PVC, sorted by usage.",
-      "gridPos": {
-        "h": 10,
-        "w": 24,
-        "x": 0,
-        "y": 28
-      },
+      "pluginVersion": "13.2.0",
       "targets": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "${datasource}"
           },
-          "expr": "max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_used_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))) / (kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\"))))) * 100",
-          "legendFormat": "",
-          "refId": "A",
-          "range": false,
-          "instant": true,
           "editorMode": "code",
-          "format": "table"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "expr": "max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_used_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))))",
-          "legendFormat": "",
-          "refId": "B",
-          "range": false,
-          "instant": true,
-          "editorMode": "code",
-          "format": "table"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
           "expr": "max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))))",
-          "legendFormat": "",
-          "refId": "C",
-          "range": false,
-          "instant": true,
-          "editorMode": "code",
-          "format": "table"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "expr": "max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_available_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))))",
-          "legendFormat": "",
-          "refId": "D",
-          "range": false,
-          "instant": true,
-          "editorMode": "code",
-          "format": "table"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "expr": "max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_inodes_used{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))) / (kubelet_volume_stats_inodes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\"))))) * 100",
-          "legendFormat": "",
-          "refId": "E",
-          "range": false,
-          "instant": true,
-          "editorMode": "code",
-          "format": "table"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "expr": "(round(sum by (namespace, persistentvolumeclaim) ((label_replace(increase(pvcautoresizer_success_resize_total{exported_namespace!=\"\", exported_namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__range]), \"namespace\", \"$1\", \"exported_namespace\", \"(.+)\") or increase(pvcautoresizer_success_resize_total{exported_namespace=\"\", namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__range])))) and on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))))) or (0 * max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\"))))))",
-          "legendFormat": "",
-          "refId": "F",
-          "range": false,
-          "instant": true,
-          "editorMode": "code",
-          "format": "table"
+          "instant": false,
+          "legendFormat": "{{namespace}}/{{persistentvolumeclaim}}",
+          "range": true,
+          "refId": "A"
         }
       ],
-      "transformations": [
-        {
-          "id": "merge",
-          "options": {}
-        },
-        {
-          "id": "organize",
-          "options": {
-            "excludeByName": {
-              "Time": true
-            },
-            "indexByName": {
-              "namespace": 0,
-              "persistentvolumeclaim": 1,
-              "Value #A": 2,
-              "Value #B": 3,
-              "Value #C": 4,
-              "Value #D": 5,
-              "Value #E": 6,
-              "Value #F": 7
-            },
-            "renameByName": {
-              "namespace": "Namespace",
-              "persistentvolumeclaim": "PVC",
-              "Value #A": "Space used",
-              "Value #B": "Used",
-              "Value #C": "Capacity",
-              "Value #D": "Free",
-              "Value #E": "Inodes used",
-              "Value #F": "Resizes"
-            }
-          }
-        },
-        {
-          "id": "sortBy",
-          "options": {
-            "sort": [
-              {
-                "field": "Space used",
-                "desc": true
-              }
-            ]
-          }
-        }
-      ],
+      "title": "Capacity",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "description": "Current state of each PVC, sorted by usage.",
       "fieldConfig": {
         "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
           "custom": {
             "align": "auto",
             "cellOptions": {
               "type": "auto"
             },
-            "filterable": true
+            "filterable": true,
+            "footer": {
+              "reducers": []
+            },
+            "inspect": false
           },
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
                 "color": "#73BF69",
-                "value": null
+                "value": 0
               },
               {
                 "color": "#FADE2A",
@@ -1476,9 +1445,6 @@
                 "value": 90
               }
             ]
-          },
-          "color": {
-            "mode": "thresholds"
           }
         },
         "overrides": [
@@ -1507,8 +1473,8 @@
               {
                 "id": "custom.cellOptions",
                 "value": {
-                  "type": "gauge",
                   "mode": "gradient",
+                  "type": "gauge",
                   "valueDisplayMode": "text"
                 }
               },
@@ -1549,17 +1515,13 @@
                 "value": 0
               },
               {
-                "id": "description",
-                "value": "Successful resizes in the selected time range"
-              },
-              {
                 "id": "thresholds",
                 "value": {
                   "mode": "absolute",
                   "steps": [
                     {
                       "color": "text",
-                      "value": null
+                      "value": 0
                     },
                     {
                       "color": "#5794F2",
@@ -1582,21 +1544,150 @@
           }
         ]
       },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 28
+      },
+      "id": 18,
       "options": {
-        "showHeader": true,
         "cellHeight": "sm",
-        "footer": {
-          "show": false,
-          "reducer": [
-            "sum"
-          ],
-          "fields": ""
+        "showHeader": true
+      },
+      "pluginVersion": "13.2.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_used_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))) / (kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\"))))) * 100",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_used_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))))",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))))",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_available_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))))",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_inodes_used{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))) / (kubelet_volume_stats_inodes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\"))))) * 100",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "E"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          },
+          "editorMode": "code",
+          "expr": "(round(sum by (namespace, persistentvolumeclaim) ((label_replace(increase(pvcautoresizer_success_resize_total{exported_namespace!=\"\", exported_namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__range]), \"namespace\", \"$1\", \"exported_namespace\", \"(.+)\") or increase(pvcautoresizer_success_resize_total{exported_namespace=\"\", namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"}[$__range])))) and on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))))) or (0 * max by (namespace, persistentvolumeclaim) ((kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\", persistentvolumeclaim=~\"$pvc\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\"))))))",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "F"
         }
-      }
+      ],
+      "title": "PVC overview",
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "Value #A": 2,
+              "Value #B": 3,
+              "Value #C": 4,
+              "Value #D": 5,
+              "Value #E": 6,
+              "Value #F": 7,
+              "namespace": 0,
+              "persistentvolumeclaim": 1
+            },
+            "renameByName": {
+              "Value #A": "Space used",
+              "Value #B": "Used",
+              "Value #C": "Capacity",
+              "Value #D": "Free",
+              "Value #E": "Inodes used",
+              "Value #F": "Resizes",
+              "namespace": "Namespace",
+              "persistentvolumeclaim": "PVC"
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "desc": true,
+                "field": "Space used"
+              }
+            ]
+          }
+        }
+      ],
+      "type": "table"
     }
   ],
-  "refresh": "1m",
-  "schemaVersion": 39,
+  "preload": false,
+  "refresh": "5m",
+  "schemaVersion": 42,
   "tags": [
     "kubernetes",
     "storage",
@@ -1605,81 +1696,76 @@
   "templating": {
     "list": [
       {
-        "name": "exclude_csi_drivers",
-        "label": "Exclude CSI drivers (regex)",
-        "type": "textbox",
-        "description": "PVCs backed by these CSI drivers are hidden. Needs kube-state-metrics.",
-        "query": "smb.csi.k8s.io",
         "current": {
-          "selected": false,
-          "text": "smb.csi.k8s.io",
-          "value": "smb.csi.k8s.io"
+          "text": "",
+          "value": "${DS_PROMETHEUS}",
+          "selected": true
         },
-        "options": [
-          {
-            "selected": true,
-            "text": "smb.csi.k8s.io",
-            "value": "smb.csi.k8s.io"
-          }
-        ],
-        "hide": 0
+        "label": "Datasource",
+        "name": "datasource",
+        "options": [],
+        "query": "prometheus",
+        "refresh": 1,
+        "regex": "",
+        "type": "datasource"
       },
       {
-        "name": "namespace",
-        "label": "Namespace",
-        "type": "query",
+        "allValue": ".*",
+        "allowCustomValue": true,
+        "current": {},
         "datasource": {
           "type": "prometheus",
-          "uid": "${DS_PROMETHEUS}"
+          "uid": "${datasource}"
         },
+        "definition": "query_result(count by (namespace) (kubelet_volume_stats_capacity_bytes unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))))",
+        "includeAll": true,
+        "label": "Namespace",
+        "multi": true,
+        "name": "namespace",
+        "options": [],
         "query": {
           "query": "query_result(count by (namespace) (kubelet_volume_stats_capacity_bytes unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))))",
           "refId": "ns"
         },
-        "definition": "query_result(count by (namespace) (kubelet_volume_stats_capacity_bytes unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))))",
         "refresh": 2,
+        "regex": "/namespace=\"([^\"]+)\"/",
+        "regexApplyTo": "value",
         "sort": 1,
-        "multi": true,
-        "includeAll": true,
-        "allValue": ".*",
-        "current": {},
-        "options": [],
-        "hide": 0,
-        "regex": "/namespace=\"([^\"]+)\"/"
+        "type": "query"
       },
       {
-        "name": "pvc",
-        "label": "PVC",
-        "type": "query",
+        "allValue": ".*",
+        "allowCustomValue": true,
+        "current": {},
         "datasource": {
           "type": "prometheus",
-          "uid": "${DS_PROMETHEUS}"
+          "uid": "${datasource}"
         },
+        "definition": "query_result(count by (persistentvolumeclaim) (kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))))",
+        "includeAll": true,
+        "label": "PVC",
+        "multi": true,
+        "name": "pvc",
+        "options": [],
         "query": {
           "query": "query_result(count by (persistentvolumeclaim) (kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))))",
           "refId": "pvc"
         },
-        "definition": "query_result(count by (persistentvolumeclaim) (kubelet_volume_stats_capacity_bytes{namespace=~\"$namespace\"} unless on (namespace, persistentvolumeclaim) max by (namespace, persistentvolumeclaim) (kube_persistentvolumeclaim_info * on (volumename) group_left() max by (volumename) (label_replace(kube_persistentvolume_info{csi_driver=~\"$exclude_csi_drivers\"}, \"volumename\", \"$1\", \"persistentvolume\", \"(.+)\")))))",
         "refresh": 2,
+        "regex": "/persistentvolumeclaim=\"([^\"]+)\"/",
+        "regexApplyTo": "value",
         "sort": 1,
-        "multi": true,
-        "includeAll": true,
-        "allValue": ".*",
-        "current": {},
-        "options": [],
-        "hide": 0,
-        "regex": "/persistentvolumeclaim=\"([^\"]+)\"/"
+        "type": "query"
       },
       {
-        "name": "usage_warn",
-        "label": "Warn above (%)",
-        "type": "custom",
-        "query": "70,80,90",
+        "allowCustomValue": true,
         "current": {
-          "selected": true,
           "text": "80",
           "value": "80"
         },
+        "includeAll": false,
+        "label": "Warn above (%)",
+        "name": "usage_warn",
         "options": [
           {
             "selected": false,
@@ -1697,9 +1783,27 @@
             "value": "90"
           }
         ],
-        "multi": false,
-        "includeAll": false,
-        "hide": 0
+        "query": "70,80,90",
+        "type": "custom",
+        "valuesFormat": "csv"
+      },
+      {
+        "current": {
+          "text": "smb.csi.k8s.io",
+          "value": "smb.csi.k8s.io"
+        },
+        "description": "PVCs backed by these CSI drivers are hidden. Needs kube-state-metrics.",
+        "label": "Exclude CSI drivers (regex)",
+        "name": "exclude_csi_drivers",
+        "options": [
+          {
+            "selected": true,
+            "text": "smb.csi.k8s.io",
+            "value": "smb.csi.k8s.io"
+          }
+        ],
+        "query": "smb.csi.k8s.io",
+        "type": "textbox"
       }
     ]
   },
