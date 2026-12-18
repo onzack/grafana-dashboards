@@ -1964,7 +1964,7 @@
             "h": 10,
             "w": 24,
             "x": 0,
-            "y": 1676
+            "y": 2554
           },
           "id": 113,
           "options": {
@@ -2054,7 +2054,7 @@
             "h": 6,
             "w": 24,
             "x": 0,
-            "y": 1686
+            "y": 2564
           },
           "id": 114,
           "options": {
@@ -2156,7 +2156,7 @@
             "h": 6,
             "w": 24,
             "x": 0,
-            "y": 1692
+            "y": 2570
           },
           "id": 115,
           "options": {
@@ -2275,7 +2275,7 @@
             "h": 5,
             "w": 24,
             "x": 0,
-            "y": 693
+            "y": 1571
           },
           "id": 103,
           "options": {
@@ -2379,7 +2379,7 @@
             "h": 5,
             "w": 24,
             "x": 0,
-            "y": 1055
+            "y": 1933
           },
           "id": 110,
           "options": {
@@ -2483,7 +2483,7 @@
             "h": 5,
             "w": 24,
             "x": 0,
-            "y": 1060
+            "y": 1938
           },
           "id": 104,
           "options": {
@@ -2587,7 +2587,7 @@
             "h": 5,
             "w": 24,
             "x": 0,
-            "y": 1065
+            "y": 1943
           },
           "id": 105,
           "options": {
@@ -2693,7 +2693,7 @@
             "h": 5,
             "w": 24,
             "x": 0,
-            "y": 1070
+            "y": 1948
           },
           "id": 107,
           "options": {
@@ -2799,7 +2799,7 @@
             "h": 5,
             "w": 24,
             "x": 0,
-            "y": 1075
+            "y": 1953
           },
           "id": 108,
           "options": {
@@ -2905,7 +2905,7 @@
             "h": 5,
             "w": 24,
             "x": 0,
-            "y": 1080
+            "y": 1958
           },
           "id": 109,
           "options": {
@@ -3013,7 +3013,7 @@
             "h": 5,
             "w": 24,
             "x": 0,
-            "y": 1085
+            "y": 1963
           },
           "id": 106,
           "options": {
@@ -3216,7 +3216,7 @@
             "h": 4,
             "w": 12,
             "x": 0,
-            "y": 1091
+            "y": 1969
           },
           "id": 3,
           "options": {
@@ -3506,7 +3506,7 @@
             "h": 4,
             "w": 12,
             "x": 12,
-            "y": 1091
+            "y": 1969
           },
           "id": 18,
           "options": {
@@ -3651,7 +3651,7 @@
             "h": 3,
             "w": 2,
             "x": 0,
-            "y": 1095
+            "y": 1973
           },
           "id": 2,
           "options": {
@@ -3716,7 +3716,7 @@
             "h": 3,
             "w": 2,
             "x": 2,
-            "y": 1095
+            "y": 1973
           },
           "id": 8,
           "options": {
@@ -3781,7 +3781,7 @@
             "h": 3,
             "w": 3,
             "x": 4,
-            "y": 1095
+            "y": 1973
           },
           "id": 17,
           "options": {
@@ -3846,7 +3846,7 @@
             "h": 3,
             "w": 3,
             "x": 7,
-            "y": 1095
+            "y": 1973
           },
           "id": 4,
           "options": {
@@ -3915,7 +3915,7 @@
             "h": 3,
             "w": 2,
             "x": 10,
-            "y": 1095
+            "y": 1973
           },
           "id": 35,
           "options": {
@@ -3981,7 +3981,7 @@
             "h": 3,
             "w": 2,
             "x": 12,
-            "y": 1095
+            "y": 1973
           },
           "id": 5,
           "options": {
@@ -4047,7 +4047,7 @@
             "h": 3,
             "w": 2,
             "x": 14,
-            "y": 1095
+            "y": 1973
           },
           "id": 9,
           "options": {
@@ -4113,7 +4113,7 @@
             "h": 3,
             "w": 3,
             "x": 16,
-            "y": 1095
+            "y": 1973
           },
           "id": 6,
           "options": {
@@ -4178,7 +4178,7 @@
             "h": 3,
             "w": 3,
             "x": 19,
-            "y": 1095
+            "y": 1973
           },
           "id": 7,
           "options": {
@@ -4248,7 +4248,7 @@
             "h": 3,
             "w": 2,
             "x": 22,
-            "y": 1095
+            "y": 1973
           },
           "id": 36,
           "options": {
@@ -4324,7 +4324,7 @@
             "h": 6,
             "w": 3,
             "x": 0,
-            "y": 1098
+            "y": 1976
           },
           "id": 39,
           "options": {
@@ -4432,7 +4432,7 @@
             "h": 6,
             "w": 9,
             "x": 3,
-            "y": 1098
+            "y": 1976
           },
           "id": 42,
           "options": {
@@ -4530,7 +4530,7 @@
             "h": 6,
             "w": 9,
             "x": 12,
-            "y": 1098
+            "y": 1976
           },
           "id": 44,
           "options": {
@@ -4621,7 +4621,7 @@
             "h": 6,
             "w": 3,
             "x": 21,
-            "y": 1098
+            "y": 1976
           },
           "id": 78,
           "options": {
@@ -4695,7 +4695,7 @@
             "h": 6,
             "w": 3,
             "x": 0,
-            "y": 1104
+            "y": 1982
           },
           "id": 40,
           "options": {
@@ -4803,7 +4803,7 @@
             "h": 6,
             "w": 9,
             "x": 3,
-            "y": 1104
+            "y": 1982
           },
           "id": 46,
           "options": {
@@ -4902,7 +4902,7 @@
             "h": 6,
             "w": 9,
             "x": 12,
-            "y": 1104
+            "y": 1982
           },
           "id": 47,
           "options": {
@@ -4993,7 +4993,7 @@
             "h": 6,
             "w": 3,
             "x": 21,
-            "y": 1104
+            "y": 1982
           },
           "id": 79,
           "options": {
@@ -5439,7 +5439,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 1110
+            "y": 1988
           },
           "id": 87,
           "options": {
@@ -5968,7 +5968,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 1117
+            "y": 1995
           },
           "id": 88,
           "options": {
@@ -6161,7 +6161,7 @@
             "h": 5,
             "w": 12,
             "x": 0,
-            "y": 1124
+            "y": 2002
           },
           "id": 85,
           "options": {
@@ -6257,7 +6257,7 @@
             "h": 5,
             "w": 12,
             "x": 12,
-            "y": 1124
+            "y": 2002
           },
           "id": 86,
           "options": {
@@ -6475,7 +6475,7 @@
             "h": 4,
             "w": 24,
             "x": 0,
-            "y": 1129
+            "y": 2007
           },
           "id": 116,
           "options": {
@@ -6697,7 +6697,7 @@
             "h": 7,
             "w": 12,
             "x": 0,
-            "y": 1133
+            "y": 2011
           },
           "id": 92,
           "options": {
@@ -6877,7 +6877,7 @@
             "h": 7,
             "w": 12,
             "x": 12,
-            "y": 1133
+            "y": 2011
           },
           "id": 99,
           "options": {
@@ -6921,6 +6921,431 @@
         "w": 24,
         "x": 0,
         "y": 35
+      },
+      "id": 127,
+      "panels": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "description": "- **Waiting**: one task is blocked until its read finishes. The other three are computing in the meantime. The node is slower for that one task, but it is still productive.\n- **Stalled**: all four are blocked on the disk at once. The CPUs sit idle, not because there is nothing to do, but because everything that needs doing is stuck. That time is simply lost.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineStyle": {
+                  "fill": "solid"
+                },
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "showValues": false,
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "area"
+                }
+              },
+              "decimals": 1,
+              "links": [],
+              "mappings": [],
+              "max": 1,
+              "min": 0,
+              "thresholds": {
+                "mode": "percentage",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "dark-yellow",
+                    "value": 10
+                  },
+                  {
+                    "color": "dark-red",
+                    "value": 25
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 7,
+            "w": 24,
+            "x": 0,
+            "y": 120
+          },
+          "id": 128,
+          "options": {
+            "legend": {
+              "calcs": [
+                "min",
+                "max",
+                "mean",
+                "lastNotNull"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Last *",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "mode": "single",
+              "sort": "none"
+            }
+          },
+          "pluginVersion": "12.4.11",
+          "targets": [
+            {
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "topk(10, sum by (namespace, pod, container) (\n  rate(container_pressure_cpu_waiting_seconds_total{namespace=~\"$namespace\", container!=\"\", container!=\"POD\"}[$__rate_interval])\n))",
+              "format": "time_series",
+              "instant": false,
+              "legendFormat": "{{container}} / {{pod}} (waiting)",
+              "range": true,
+              "refId": "A",
+              "step": 240,
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${DS_PROMETHEUS}"
+              }
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${DS_PROMETHEUS}"
+              },
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "topk(10, sum by (namespace, pod, container) (\n  rate(container_pressure_cpu_stalled_seconds_total{namespace=~\"$namespace\", container!=\"\", container!=\"POD\"}[$__rate_interval])\n))",
+              "format": "time_series",
+              "instant": false,
+              "legendFormat": "{{container}} / {{pod}} (stalled)",
+              "range": true,
+              "refId": "B",
+              "step": 240
+            }
+          ],
+          "title": "CPU Pressure by Container",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "description": "- **Waiting**: one task is blocked until its read finishes. The other three are computing in the meantime. The node is slower for that one task, but it is still productive.\n- **Stalled**: all four are blocked on the disk at once. The CPUs sit idle, not because there is nothing to do, but because everything that needs doing is stuck. That time is simply lost.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineStyle": {
+                  "fill": "solid"
+                },
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "showValues": false,
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "area"
+                }
+              },
+              "decimals": 1,
+              "links": [],
+              "mappings": [],
+              "max": 1,
+              "min": 0,
+              "thresholds": {
+                "mode": "percentage",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "dark-yellow",
+                    "value": 5
+                  },
+                  {
+                    "color": "dark-red",
+                    "value": 10
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 7,
+            "w": 24,
+            "x": 0,
+            "y": 127
+          },
+          "id": 129,
+          "options": {
+            "legend": {
+              "calcs": [
+                "min",
+                "max",
+                "mean",
+                "lastNotNull"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Last *",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "mode": "single",
+              "sort": "none"
+            }
+          },
+          "pluginVersion": "12.4.11",
+          "targets": [
+            {
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "topk(10, sum by (namespace, pod, container) (\n  rate(container_pressure_memory_waiting_seconds_total{namespace=~\"$namespace\", container!=\"\", container!=\"POD\"}[$__rate_interval])\n))",
+              "format": "time_series",
+              "instant": false,
+              "legendFormat": "{{container}} / {{pod}} (waiting)",
+              "range": true,
+              "refId": "A",
+              "step": 240,
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${DS_PROMETHEUS}"
+              }
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${DS_PROMETHEUS}"
+              },
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "topk(10, sum by (namespace, pod, container) (\n  rate(container_pressure_memory_stalled_seconds_total{namespace=~\"$namespace\", container!=\"\", container!=\"POD\"}[$__rate_interval])\n))",
+              "format": "time_series",
+              "instant": false,
+              "legendFormat": "{{container}} / {{pod}} (stalled)",
+              "range": true,
+              "refId": "B",
+              "step": 240
+            }
+          ],
+          "title": "Memory Pressure by Container",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "description": "- **Waiting**: one task is blocked until its read finishes. The other three are computing in the meantime. The node is slower for that one task, but it is still productive.\n- **Stalled**: all four are blocked on the disk at once. The CPUs sit idle, not because there is nothing to do, but because everything that needs doing is stuck. That time is simply lost.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineStyle": {
+                  "fill": "solid"
+                },
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "showValues": false,
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "area"
+                }
+              },
+              "decimals": 1,
+              "links": [],
+              "mappings": [],
+              "max": 1,
+              "min": 0,
+              "thresholds": {
+                "mode": "percentage",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "dark-yellow",
+                    "value": 10
+                  },
+                  {
+                    "color": "dark-red",
+                    "value": 25
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 7,
+            "w": 24,
+            "x": 0,
+            "y": 134
+          },
+          "id": 130,
+          "options": {
+            "legend": {
+              "calcs": [
+                "min",
+                "max",
+                "mean",
+                "lastNotNull"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Last *",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "mode": "single",
+              "sort": "none"
+            }
+          },
+          "pluginVersion": "12.4.11",
+          "targets": [
+            {
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "topk(10, sum by (namespace, pod, container) (\n  rate(container_pressure_io_waiting_seconds_total{namespace=~\"$namespace\", container!=\"\", container!=\"POD\"}[$__rate_interval])\n))",
+              "format": "time_series",
+              "instant": false,
+              "legendFormat": "{{container}} / {{pod}} (waiting)",
+              "range": true,
+              "refId": "A",
+              "step": 240,
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${DS_PROMETHEUS}"
+              }
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${DS_PROMETHEUS}"
+              },
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "topk(10, sum by (namespace, pod, container) (\n  rate(container_pressure_io_stalled_seconds_total{namespace=~\"$namespace\", container!=\"\", container!=\"POD\"}[$__rate_interval])\n))",
+              "format": "time_series",
+              "instant": false,
+              "legendFormat": "{{container}} / {{pod}} (stalled",
+              "range": true,
+              "refId": "B",
+              "step": 240
+            }
+          ],
+          "title": "I/O Pressure by Container",
+          "type": "timeseries"
+        }
+      ],
+      "title": "Pressure",
+      "type": "row"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 36
       },
       "id": 122,
       "panels": [
@@ -6991,7 +7416,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 695
+            "y": 691
           },
           "id": 52,
           "options": {
@@ -7104,7 +7529,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 870
+            "y": 698
           },
           "id": 89,
           "options": {
@@ -7215,7 +7640,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 877
+            "y": 705
           },
           "id": 82,
           "options": {
@@ -7267,7 +7692,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 36
+        "y": 37
       },
       "id": 123,
       "panels": [
@@ -7339,7 +7764,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 128
+            "y": 143
           },
           "id": 55,
           "options": {
@@ -7452,7 +7877,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 135
+            "y": 150
           },
           "id": 90,
           "options": {
@@ -7493,122 +7918,6 @@
           ],
           "title": "Memory Usage by Container (from limits)",
           "type": "timeseries"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
-          },
-          "description": "Percentage of time the container's processes were waiting for memory. Should be near 0%. Based on Memory Pressure (some)",
-          "fieldConfig": {
-            "defaults": {
-              "color": {
-                "mode": "palette-classic"
-              },
-              "custom": {
-                "axisBorderShow": false,
-                "axisCenteredZero": false,
-                "axisColorMode": "text",
-                "axisLabel": "",
-                "axisPlacement": "auto",
-                "axisSoftMax": 20,
-                "barAlignment": 0,
-                "barWidthFactor": 0.6,
-                "drawStyle": "line",
-                "fillOpacity": 0,
-                "gradientMode": "none",
-                "hideFrom": {
-                  "legend": false,
-                  "tooltip": false,
-                  "viz": false
-                },
-                "insertNulls": false,
-                "lineInterpolation": "smooth",
-                "lineWidth": 1,
-                "pointSize": 5,
-                "scaleDistribution": {
-                  "type": "linear"
-                },
-                "showPoints": "never",
-                "showValues": false,
-                "spanNulls": false,
-                "stacking": {
-                  "group": "A",
-                  "mode": "none"
-                },
-                "thresholdsStyle": {
-                  "mode": "area"
-                }
-              },
-              "decimals": 2,
-              "mappings": [],
-              "min": 0,
-              "thresholds": {
-                "mode": "absolute",
-                "steps": [
-                  {
-                    "color": "green",
-                    "value": 0
-                  },
-                  {
-                    "color": "#EAB839",
-                    "value": 1
-                  },
-                  {
-                    "color": "red",
-                    "value": 10
-                  }
-                ]
-              },
-              "unit": "percent"
-            },
-            "overrides": []
-          },
-          "gridPos": {
-            "h": 7,
-            "w": 24,
-            "x": 0,
-            "y": 142
-          },
-          "id": 126,
-          "options": {
-            "legend": {
-              "calcs": [
-                "min",
-                "max",
-                "mean",
-                "last"
-              ],
-              "displayMode": "table",
-              "placement": "right",
-              "showLegend": true,
-              "sortBy": "Last",
-              "sortDesc": true
-            },
-            "tooltip": {
-              "hideZeros": false,
-              "mode": "single",
-              "sort": "none"
-            }
-          },
-          "pluginVersion": "12.4.11",
-          "targets": [
-            {
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${datasource}"
-              },
-              "editorMode": "code",
-              "exemplar": false,
-              "expr": "rate(container_pressure_memory_waiting_seconds_total{container!=\"\", namespace=~\"$namespace\"}[$__rate_interval]) * 100",
-              "interval": "",
-              "legendFormat": "{{container}} / {{pod}}",
-              "range": true,
-              "refId": "A"
-            }
-          ],
-          "title": "Memory Pressure (Stall Time %) - Throttling",
-          "type": "timeseries"
         }
       ],
       "title": "Memory Monitoring",
@@ -7620,7 +7929,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 37
+        "y": 38
       },
       "id": 124,
       "panels": [
@@ -7658,6 +7967,7 @@
                   "type": "linear"
                 },
                 "showPoints": "never",
+                "showValues": false,
                 "spanNulls": false,
                 "stacking": {
                   "group": "A",
@@ -7668,11 +7978,13 @@
                 }
               },
               "decimals": 2,
+              "mappings": [],
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "green"
+                    "color": "green",
+                    "value": 0
                   },
                   {
                     "color": "red",
@@ -7688,7 +8000,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 1681
+            "y": 496
           },
           "id": 93,
           "options": {
@@ -7711,7 +8023,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "12.0.2",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -7762,6 +8074,7 @@
                   "type": "linear"
                 },
                 "showPoints": "never",
+                "showValues": false,
                 "spanNulls": false,
                 "stacking": {
                   "group": "A",
@@ -7772,11 +8085,13 @@
                 }
               },
               "decimals": 2,
+              "mappings": [],
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "green"
+                    "color": "green",
+                    "value": 0
                   },
                   {
                     "color": "red",
@@ -7792,7 +8107,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 1731
+            "y": 546
           },
           "id": 56,
           "options": {
@@ -7815,7 +8130,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "12.0.2",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -7866,6 +8181,7 @@
                   "type": "linear"
                 },
                 "showPoints": "never",
+                "showValues": false,
                 "spanNulls": false,
                 "stacking": {
                   "group": "A",
@@ -7876,11 +8192,13 @@
                 }
               },
               "decimals": 2,
+              "mappings": [],
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "green"
+                    "color": "green",
+                    "value": 0
                   },
                   {
                     "color": "red",
@@ -7896,7 +8214,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 1739
+            "y": 554
           },
           "id": 70,
           "options": {
@@ -7919,7 +8237,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "12.0.2",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -7970,6 +8288,7 @@
                   "type": "linear"
                 },
                 "showPoints": "auto",
+                "showValues": false,
                 "spanNulls": false,
                 "stacking": {
                   "group": "A",
@@ -7979,11 +8298,13 @@
                   "mode": "off"
                 }
               },
+              "mappings": [],
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "green"
+                    "color": "green",
+                    "value": 0
                   },
                   {
                     "color": "red",
@@ -7999,7 +8320,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 1747
+            "y": 562
           },
           "id": 71,
           "options": {
@@ -8022,7 +8343,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "12.0.2",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -8073,6 +8394,7 @@
                   "type": "linear"
                 },
                 "showPoints": "never",
+                "showValues": false,
                 "spanNulls": false,
                 "stacking": {
                   "group": "A",
@@ -8083,12 +8405,14 @@
                 }
               },
               "decimals": 2,
+              "mappings": [],
               "noValue": "no persistent storage",
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "green"
+                    "color": "green",
+                    "value": 0
                   },
                   {
                     "color": "red",
@@ -8104,7 +8428,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 1755
+            "y": 570
           },
           "id": 57,
           "options": {
@@ -8127,7 +8451,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "12.0.2",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -8178,6 +8502,7 @@
                   "type": "linear"
                 },
                 "showPoints": "never",
+                "showValues": false,
                 "spanNulls": false,
                 "stacking": {
                   "group": "A",
@@ -8188,6 +8513,7 @@
                 }
               },
               "decimals": 2,
+              "mappings": [],
               "max": 1,
               "min": 0,
               "noValue": "no persistent storage",
@@ -8195,7 +8521,8 @@
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "green"
+                    "color": "green",
+                    "value": 0
                   },
                   {
                     "color": "light-orange",
@@ -8215,7 +8542,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 1763
+            "y": 578
           },
           "id": 94,
           "options": {
@@ -8238,7 +8565,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "12.0.2",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -8289,6 +8616,7 @@
                   "type": "linear"
                 },
                 "showPoints": "never",
+                "showValues": false,
                 "spanNulls": false,
                 "stacking": {
                   "group": "A",
@@ -8299,6 +8627,7 @@
                 }
               },
               "decimals": 2,
+              "mappings": [],
               "max": 1,
               "min": 0,
               "noValue": "no persistent storage",
@@ -8306,7 +8635,8 @@
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "green"
+                    "color": "green",
+                    "value": 0
                   },
                   {
                     "color": "light-orange",
@@ -8326,7 +8656,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 1771
+            "y": 586
           },
           "id": 117,
           "options": {
@@ -8349,7 +8679,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "12.0.2",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -8378,7 +8708,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 38
+        "y": 39
       },
       "id": 125,
       "panels": [
@@ -8416,6 +8746,7 @@
                   "type": "linear"
                 },
                 "showPoints": "never",
+                "showValues": false,
                 "spanNulls": false,
                 "stacking": {
                   "group": "A",
@@ -8426,11 +8757,13 @@
                 }
               },
               "decimals": 2,
+              "mappings": [],
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "green"
+                    "color": "green",
+                    "value": 0
                   },
                   {
                     "color": "red",
@@ -8446,7 +8779,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 1682
+            "y": 497
           },
           "id": 83,
           "options": {
@@ -8469,7 +8802,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "12.0.2",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -8520,6 +8853,7 @@
                   "type": "linear"
                 },
                 "showPoints": "never",
+                "showValues": false,
                 "spanNulls": false,
                 "stacking": {
                   "group": "A",
@@ -8530,11 +8864,13 @@
                 }
               },
               "decimals": 2,
+              "mappings": [],
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "green"
+                    "color": "green",
+                    "value": 0
                   },
                   {
                     "color": "red",
@@ -8550,7 +8886,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 1689
+            "y": 504
           },
           "id": 54,
           "options": {
@@ -8573,7 +8909,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "12.0.2",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -8624,6 +8960,7 @@
                   "type": "linear"
                 },
                 "showPoints": "never",
+                "showValues": false,
                 "spanNulls": false,
                 "stacking": {
                   "group": "A",
@@ -8634,11 +8971,13 @@
                 }
               },
               "decimals": 2,
+              "mappings": [],
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "green"
+                    "color": "green",
+                    "value": 0
                   },
                   {
                     "color": "red",
@@ -8654,7 +8993,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 1696
+            "y": 511
           },
           "id": 59,
           "options": {
@@ -8677,7 +9016,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "12.0.2",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -8728,6 +9067,7 @@
                   "type": "linear"
                 },
                 "showPoints": "never",
+                "showValues": false,
                 "spanNulls": false,
                 "stacking": {
                   "group": "A",
@@ -8738,11 +9078,13 @@
                 }
               },
               "decimals": 2,
+              "mappings": [],
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "green"
+                    "color": "green",
+                    "value": 0
                   },
                   {
                     "color": "red",
@@ -8758,7 +9100,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 1703
+            "y": 518
           },
           "id": 60,
           "options": {
@@ -8781,7 +9123,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "12.0.2",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -8832,6 +9174,7 @@
                   "type": "linear"
                 },
                 "showPoints": "never",
+                "showValues": false,
                 "spanNulls": false,
                 "stacking": {
                   "group": "A",
@@ -8842,11 +9185,13 @@
                 }
               },
               "decimals": 2,
+              "mappings": [],
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "green"
+                    "color": "green",
+                    "value": 0
                   },
                   {
                     "color": "red",
@@ -8862,7 +9207,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 1710
+            "y": 525
           },
           "id": 67,
           "options": {
@@ -8885,7 +9230,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "12.0.2",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -8936,6 +9281,7 @@
                   "type": "linear"
                 },
                 "showPoints": "never",
+                "showValues": false,
                 "spanNulls": false,
                 "stacking": {
                   "group": "A",
@@ -8946,11 +9292,13 @@
                 }
               },
               "decimals": 2,
+              "mappings": [],
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "green"
+                    "color": "green",
+                    "value": 0
                   },
                   {
                     "color": "red",
@@ -8966,7 +9314,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 1717
+            "y": 532
           },
           "id": 68,
           "options": {
@@ -8989,7 +9337,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "12.0.2",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -9071,6 +9419,6 @@
   "timezone": "browser",
   "title": "Standard Namespace Monitoring",
   "uid": "ozk-std-ns-mon",
-  "version": 32,
+  "version": 33,
   "weekStart": ""
 }
