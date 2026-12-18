@@ -1,6 +1,14 @@
 {
   "__inputs": [
     {
+      "name": "DS_PROMETHEUS-CERBERUS",
+      "label": "prometheus-cerberus",
+      "description": "",
+      "type": "datasource",
+      "pluginId": "prometheus",
+      "pluginName": "Prometheus"
+    },
+    {
       "name": "DS_PROMETHEUS",
       "label": "prometheus",
       "description": "",
@@ -11,6 +19,12 @@
   ],
   "__elements": {},
   "__requires": [
+    {
+      "type": "panel",
+      "id": "bargauge",
+      "name": "Bar gauge",
+      "version": ""
+    },
     {
       "type": "panel",
       "id": "gauge",
@@ -1848,7 +1862,7 @@
             "h": 3,
             "w": 22,
             "x": 0,
-            "y": 485
+            "y": 309
           },
           "id": 85,
           "options": {
@@ -1895,7 +1909,7 @@
             "h": 3,
             "w": 2,
             "x": 22,
-            "y": 485
+            "y": 309
           },
           "id": 87,
           "options": {
@@ -1963,7 +1977,7 @@
             "h": 3,
             "w": 3,
             "x": 0,
-            "y": 488
+            "y": 312
           },
           "id": 215,
           "options": {
@@ -2032,7 +2046,7 @@
             "h": 3,
             "w": 3,
             "x": 3,
-            "y": 488
+            "y": 312
           },
           "id": 216,
           "options": {
@@ -2101,7 +2115,7 @@
             "h": 3,
             "w": 2,
             "x": 6,
-            "y": 488
+            "y": 312
           },
           "id": 203,
           "options": {
@@ -2170,7 +2184,7 @@
             "h": 3,
             "w": 2,
             "x": 8,
-            "y": 488
+            "y": 312
           },
           "id": 88,
           "options": {
@@ -2239,7 +2253,7 @@
             "h": 3,
             "w": 2,
             "x": 10,
-            "y": 488
+            "y": 312
           },
           "id": 204,
           "options": {
@@ -2309,7 +2323,7 @@
             "h": 3,
             "w": 3,
             "x": 12,
-            "y": 488
+            "y": 312
           },
           "id": 217,
           "options": {
@@ -2379,7 +2393,7 @@
             "h": 3,
             "w": 3,
             "x": 15,
-            "y": 488
+            "y": 312
           },
           "id": 218,
           "options": {
@@ -2449,7 +2463,7 @@
             "h": 3,
             "w": 2,
             "x": 18,
-            "y": 488
+            "y": 312
           },
           "id": 205,
           "options": {
@@ -2519,7 +2533,7 @@
             "h": 3,
             "w": 2,
             "x": 20,
-            "y": 488
+            "y": 312
           },
           "id": 90,
           "options": {
@@ -2589,7 +2603,7 @@
             "h": 3,
             "w": 2,
             "x": 22,
-            "y": 488
+            "y": 312
           },
           "id": 91,
           "options": {
@@ -2665,7 +2679,7 @@
             "h": 4,
             "w": 3,
             "x": 0,
-            "y": 491
+            "y": 315
           },
           "id": 93,
           "options": {
@@ -2752,7 +2766,7 @@
             "h": 4,
             "w": 3,
             "x": 3,
-            "y": 491
+            "y": 315
           },
           "id": 95,
           "options": {
@@ -2839,7 +2853,7 @@
             "h": 4,
             "w": 3,
             "x": 6,
-            "y": 491
+            "y": 315
           },
           "id": 96,
           "options": {
@@ -2922,7 +2936,7 @@
             "h": 4,
             "w": 3,
             "x": 9,
-            "y": 491
+            "y": 315
           },
           "id": 97,
           "options": {
@@ -3009,7 +3023,7 @@
             "h": 4,
             "w": 3,
             "x": 12,
-            "y": 491
+            "y": 315
           },
           "id": 98,
           "options": {
@@ -3096,7 +3110,7 @@
             "h": 4,
             "w": 3,
             "x": 15,
-            "y": 491
+            "y": 315
           },
           "id": 99,
           "options": {
@@ -3183,7 +3197,7 @@
             "h": 4,
             "w": 3,
             "x": 18,
-            "y": 491
+            "y": 315
           },
           "id": 100,
           "options": {
@@ -3266,7 +3280,7 @@
             "h": 4,
             "w": 3,
             "x": 21,
-            "y": 491
+            "y": 315
           },
           "id": 94,
           "options": {
@@ -3346,7 +3360,7 @@
             "h": 3,
             "w": 3,
             "x": 0,
-            "y": 495
+            "y": 319
           },
           "id": 110,
           "options": {
@@ -3415,7 +3429,7 @@
             "h": 3,
             "w": 3,
             "x": 3,
-            "y": 495
+            "y": 319
           },
           "id": 111,
           "options": {
@@ -3485,7 +3499,7 @@
             "h": 3,
             "w": 3,
             "x": 6,
-            "y": 495
+            "y": 319
           },
           "id": 112,
           "options": {
@@ -3553,7 +3567,7 @@
             "h": 3,
             "w": 3,
             "x": 9,
-            "y": 495
+            "y": 319
           },
           "id": 113,
           "options": {
@@ -3623,7 +3637,7 @@
             "h": 3,
             "w": 3,
             "x": 12,
-            "y": 495
+            "y": 319
           },
           "id": 116,
           "options": {
@@ -3689,7 +3703,7 @@
             "h": 3,
             "w": 3,
             "x": 15,
-            "y": 495
+            "y": 319
           },
           "id": 121,
           "options": {
@@ -3759,7 +3773,7 @@
             "h": 3,
             "w": 3,
             "x": 18,
-            "y": 495
+            "y": 319
           },
           "id": 123,
           "options": {
@@ -3828,7 +3842,7 @@
             "h": 3,
             "w": 3,
             "x": 21,
-            "y": 495
+            "y": 319
           },
           "id": 125,
           "options": {
@@ -3896,7 +3910,7 @@
             "h": 3,
             "w": 3,
             "x": 0,
-            "y": 498
+            "y": 322
           },
           "id": 106,
           "options": {
@@ -3965,7 +3979,7 @@
             "h": 3,
             "w": 3,
             "x": 3,
-            "y": 498
+            "y": 322
           },
           "id": 109,
           "options": {
@@ -4034,7 +4048,7 @@
             "h": 3,
             "w": 3,
             "x": 6,
-            "y": 498
+            "y": 322
           },
           "id": 105,
           "options": {
@@ -4102,7 +4116,7 @@
             "h": 3,
             "w": 3,
             "x": 9,
-            "y": 498
+            "y": 322
           },
           "id": 108,
           "options": {
@@ -4172,7 +4186,7 @@
             "h": 3,
             "w": 3,
             "x": 12,
-            "y": 498
+            "y": 322
           },
           "id": 115,
           "options": {
@@ -4238,7 +4252,7 @@
             "h": 3,
             "w": 3,
             "x": 15,
-            "y": 498
+            "y": 322
           },
           "id": 120,
           "options": {
@@ -4308,7 +4322,7 @@
             "h": 3,
             "w": 3,
             "x": 18,
-            "y": 498
+            "y": 322
           },
           "id": 122,
           "options": {
@@ -4377,7 +4391,7 @@
             "h": 3,
             "w": 3,
             "x": 21,
-            "y": 498
+            "y": 322
           },
           "id": 124,
           "options": {
@@ -4445,7 +4459,7 @@
             "h": 3,
             "w": 3,
             "x": 0,
-            "y": 501
+            "y": 325
           },
           "id": 101,
           "options": {
@@ -4514,7 +4528,7 @@
             "h": 3,
             "w": 3,
             "x": 3,
-            "y": 501
+            "y": 325
           },
           "id": 102,
           "options": {
@@ -4582,7 +4596,7 @@
             "h": 3,
             "w": 3,
             "x": 9,
-            "y": 501
+            "y": 325
           },
           "id": 103,
           "options": {
@@ -4652,7 +4666,7 @@
             "h": 3,
             "w": 3,
             "x": 12,
-            "y": 501
+            "y": 325
           },
           "id": 114,
           "options": {
@@ -4718,7 +4732,7 @@
             "h": 3,
             "w": 3,
             "x": 15,
-            "y": 501
+            "y": 325
           },
           "id": 117,
           "options": {
@@ -4787,7 +4801,7 @@
             "h": 3,
             "w": 3,
             "x": 21,
-            "y": 501
+            "y": 325
           },
           "id": 119,
           "options": {
@@ -5061,7 +5075,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 504
+            "y": 328
           },
           "id": 206,
           "options": {
@@ -5485,7 +5499,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 511
+            "y": 335
           },
           "id": 207,
           "options": {
@@ -5735,7 +5749,7 @@
             "h": 6,
             "w": 24,
             "x": 0,
-            "y": 518
+            "y": 342
           },
           "id": 220,
           "options": {
@@ -5848,7 +5862,7 @@
             "h": 6,
             "w": 24,
             "x": 0,
-            "y": 524
+            "y": 348
           },
           "id": 212,
           "options": {
@@ -5959,7 +5973,7 @@
             "h": 6,
             "w": 24,
             "x": 0,
-            "y": 530
+            "y": 354
           },
           "id": 211,
           "options": {
@@ -6070,7 +6084,7 @@
             "h": 6,
             "w": 24,
             "x": 0,
-            "y": 536
+            "y": 360
           },
           "id": 213,
           "options": {
@@ -6137,6 +6151,7 @@
               "color": {
                 "mode": "thresholds"
               },
+              "mappings": [],
               "max": 100,
               "min": 0,
               "thresholds": {
@@ -6164,7 +6179,7 @@
             "h": 6,
             "w": 3,
             "x": 0,
-            "y": 578
+            "y": 367
           },
           "id": 155,
           "options": {
@@ -6195,7 +6210,7 @@
             "sparkline": false,
             "textMode": "auto"
           },
-          "pluginVersion": "13.0.1",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -6259,6 +6274,7 @@
                   "mode": "area"
                 }
               },
+              "mappings": [],
               "max": 1,
               "min": 0,
               "thresholds": {
@@ -6286,7 +6302,7 @@
             "h": 6,
             "w": 10,
             "x": 3,
-            "y": 578
+            "y": 367
           },
           "id": 156,
           "options": {
@@ -6307,7 +6323,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "13.0.1",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -6379,6 +6395,7 @@
                   "mode": "off"
                 }
               },
+              "mappings": [],
               "min": 0,
               "thresholds": {
                 "mode": "absolute",
@@ -6397,7 +6414,7 @@
             "h": 6,
             "w": 11,
             "x": 13,
-            "y": 578
+            "y": 367
           },
           "id": 137,
           "options": {
@@ -6418,7 +6435,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "13.0.1",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -6467,6 +6484,7 @@
               "color": {
                 "mode": "thresholds"
               },
+              "mappings": [],
               "max": 100,
               "min": 0,
               "thresholds": {
@@ -6494,7 +6512,7 @@
             "h": 6,
             "w": 3,
             "x": 0,
-            "y": 584
+            "y": 373
           },
           "id": 170,
           "options": {
@@ -6525,7 +6543,7 @@
             "sparkline": false,
             "textMode": "auto"
           },
-          "pluginVersion": "13.0.1",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -6589,6 +6607,7 @@
                   "mode": "area"
                 }
               },
+              "mappings": [],
               "min": 0,
               "thresholds": {
                 "mode": "absolute",
@@ -6615,7 +6634,7 @@
             "h": 6,
             "w": 10,
             "x": 3,
-            "y": 584
+            "y": 373
           },
           "id": 171,
           "options": {
@@ -6636,7 +6655,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "13.0.1",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -6708,6 +6727,7 @@
                   "mode": "off"
                 }
               },
+              "mappings": [],
               "min": 0,
               "thresholds": {
                 "mode": "absolute",
@@ -6726,7 +6746,7 @@
             "h": 6,
             "w": 11,
             "x": 13,
-            "y": 584
+            "y": 373
           },
           "id": 172,
           "options": {
@@ -6747,7 +6767,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "13.0.1",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -6796,6 +6816,7 @@
               "color": {
                 "mode": "thresholds"
               },
+              "mappings": [],
               "max": 100,
               "min": 0,
               "thresholds": {
@@ -6823,7 +6844,7 @@
             "h": 6,
             "w": 3,
             "x": 0,
-            "y": 590
+            "y": 379
           },
           "id": 157,
           "options": {
@@ -6854,7 +6875,7 @@
             "sparkline": false,
             "textMode": "auto"
           },
-          "pluginVersion": "13.0.1",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -6918,6 +6939,7 @@
                   "mode": "area"
                 }
               },
+              "mappings": [],
               "min": 0,
               "thresholds": {
                 "mode": "absolute",
@@ -6944,7 +6966,7 @@
             "h": 6,
             "w": 10,
             "x": 3,
-            "y": 590
+            "y": 379
           },
           "id": 142,
           "options": {
@@ -6965,7 +6987,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "13.0.1",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -7048,6 +7070,7 @@
                   "mode": "off"
                 }
               },
+              "mappings": [],
               "min": 0,
               "thresholds": {
                 "mode": "absolute",
@@ -7066,7 +7089,7 @@
             "h": 6,
             "w": 11,
             "x": 13,
-            "y": 590
+            "y": 379
           },
           "id": 154,
           "options": {
@@ -7087,7 +7110,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "13.0.1",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -7147,6 +7170,7 @@
               "color": {
                 "mode": "thresholds"
               },
+              "mappings": [],
               "max": 100,
               "min": 0,
               "thresholds": {
@@ -7174,7 +7198,7 @@
             "h": 6,
             "w": 3,
             "x": 0,
-            "y": 596
+            "y": 385
           },
           "id": 173,
           "options": {
@@ -7205,7 +7229,7 @@
             "sparkline": false,
             "textMode": "auto"
           },
-          "pluginVersion": "13.0.1",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -7269,6 +7293,7 @@
                   "mode": "area"
                 }
               },
+              "mappings": [],
               "min": 0,
               "thresholds": {
                 "mode": "absolute",
@@ -7295,7 +7320,7 @@
             "h": 6,
             "w": 10,
             "x": 3,
-            "y": 596
+            "y": 385
           },
           "id": 174,
           "options": {
@@ -7316,7 +7341,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "13.0.1",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -7399,6 +7424,7 @@
                   "mode": "off"
                 }
               },
+              "mappings": [],
               "min": 0,
               "thresholds": {
                 "mode": "absolute",
@@ -7417,7 +7443,7 @@
             "h": 6,
             "w": 11,
             "x": 13,
-            "y": 596
+            "y": 385
           },
           "id": 175,
           "options": {
@@ -7438,7 +7464,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "13.0.1",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -7498,6 +7524,7 @@
               "color": {
                 "mode": "thresholds"
               },
+              "mappings": [],
               "max": 200,
               "min": 0,
               "thresholds": {
@@ -7525,7 +7552,7 @@
             "h": 6,
             "w": 3,
             "x": 0,
-            "y": 602
+            "y": 391
           },
           "id": 158,
           "options": {
@@ -7556,7 +7583,7 @@
             "sparkline": false,
             "textMode": "auto"
           },
-          "pluginVersion": "13.0.1",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -7619,6 +7646,7 @@
                   "mode": "area"
                 }
               },
+              "mappings": [],
               "max": 2,
               "min": 0,
               "thresholds": {
@@ -7646,7 +7674,7 @@
             "h": 6,
             "w": 10,
             "x": 3,
-            "y": 602
+            "y": 391
           },
           "id": 159,
           "options": {
@@ -7667,7 +7695,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "13.0.1",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -7739,6 +7767,7 @@
                   "mode": "off"
                 }
               },
+              "mappings": [],
               "min": 0,
               "thresholds": {
                 "mode": "absolute",
@@ -7757,7 +7786,7 @@
             "h": 6,
             "w": 11,
             "x": 13,
-            "y": 602
+            "y": 391
           },
           "id": 160,
           "options": {
@@ -7778,7 +7807,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "13.0.1",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -7838,13 +7867,15 @@
               "color": {
                 "mode": "thresholds"
               },
+              "mappings": [],
               "max": 200,
               "min": 0,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "yellow"
+                    "color": "yellow",
+                    "value": 0
                   },
                   {
                     "color": "green",
@@ -7864,7 +7895,7 @@
             "h": 6,
             "w": 3,
             "x": 0,
-            "y": 608
+            "y": 397
           },
           "id": 176,
           "options": {
@@ -7882,7 +7913,7 @@
             "showThresholdMarkers": true,
             "sizing": "auto"
           },
-          "pluginVersion": "12.0.2",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -7936,6 +7967,7 @@
                   "type": "linear"
                 },
                 "showPoints": "never",
+                "showValues": false,
                 "spanNulls": false,
                 "stacking": {
                   "group": "A",
@@ -7945,12 +7977,14 @@
                   "mode": "area"
                 }
               },
+              "mappings": [],
               "min": 0,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "yellow"
+                    "color": "yellow",
+                    "value": 0
                   },
                   {
                     "color": "green",
@@ -7970,7 +8004,7 @@
             "h": 6,
             "w": 10,
             "x": 3,
-            "y": 608
+            "y": 397
           },
           "id": 177,
           "options": {
@@ -7986,7 +8020,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "12.0.2",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -8048,6 +8082,7 @@
                   "type": "linear"
                 },
                 "showPoints": "never",
+                "showValues": false,
                 "spanNulls": false,
                 "stacking": {
                   "group": "A",
@@ -8057,12 +8092,14 @@
                   "mode": "off"
                 }
               },
+              "mappings": [],
               "min": 0,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "green"
+                    "color": "green",
+                    "value": 0
                   }
                 ]
               },
@@ -8074,7 +8111,7 @@
             "h": 6,
             "w": 11,
             "x": 13,
-            "y": 608
+            "y": 397
           },
           "id": 178,
           "options": {
@@ -8090,7 +8127,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "12.0.2",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -8172,7 +8209,7 @@
             "h": 6,
             "w": 3,
             "x": 0,
-            "y": 614
+            "y": 403
           },
           "id": 161,
           "options": {
@@ -8273,7 +8310,7 @@
             "h": 6,
             "w": 10,
             "x": 3,
-            "y": 614
+            "y": 403
           },
           "id": 162,
           "options": {
@@ -8377,7 +8414,7 @@
             "h": 6,
             "w": 11,
             "x": 13,
-            "y": 614
+            "y": 403
           },
           "id": 163,
           "options": {
@@ -8527,7 +8564,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 620
+            "y": 409
           },
           "id": 201,
           "options": {
@@ -8600,7 +8637,7 @@
             "h": 6,
             "w": 3,
             "x": 0,
-            "y": 628
+            "y": 417
           },
           "id": 179,
           "options": {
@@ -8702,7 +8739,7 @@
             "h": 6,
             "w": 10,
             "x": 3,
-            "y": 628
+            "y": 417
           },
           "id": 180,
           "options": {
@@ -8806,7 +8843,7 @@
             "h": 6,
             "w": 11,
             "x": 13,
-            "y": 628
+            "y": 417
           },
           "id": 181,
           "options": {
@@ -8957,7 +8994,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 634
+            "y": 423
           },
           "id": 202,
           "options": {
@@ -9029,7 +9066,7 @@
             "h": 6,
             "w": 3,
             "x": 0,
-            "y": 642
+            "y": 431
           },
           "id": 164,
           "options": {
@@ -9130,7 +9167,7 @@
             "h": 6,
             "w": 10,
             "x": 3,
-            "y": 642
+            "y": 431
           },
           "id": 165,
           "options": {
@@ -9234,7 +9271,7 @@
             "h": 6,
             "w": 11,
             "x": 13,
-            "y": 642
+            "y": 431
           },
           "id": 166,
           "options": {
@@ -9321,7 +9358,7 @@
             "h": 6,
             "w": 3,
             "x": 0,
-            "y": 648
+            "y": 437
           },
           "id": 182,
           "options": {
@@ -9422,7 +9459,7 @@
             "h": 6,
             "w": 10,
             "x": 3,
-            "y": 648
+            "y": 437
           },
           "id": 183,
           "options": {
@@ -9537,7 +9574,7 @@
             "h": 6,
             "w": 11,
             "x": 13,
-            "y": 648
+            "y": 437
           },
           "id": 184,
           "options": {
@@ -9628,7 +9665,7 @@
             "h": 6,
             "w": 3,
             "x": 0,
-            "y": 654
+            "y": 443
           },
           "id": 167,
           "options": {
@@ -9734,7 +9771,7 @@
             "h": 6,
             "w": 10,
             "x": 3,
-            "y": 654
+            "y": 443
           },
           "id": 168,
           "options": {
@@ -9839,7 +9876,7 @@
             "h": 6,
             "w": 11,
             "x": 13,
-            "y": 654
+            "y": 443
           },
           "id": 169,
           "options": {
@@ -9941,7 +9978,7 @@
             "h": 6,
             "w": 3,
             "x": 0,
-            "y": 660
+            "y": 449
           },
           "id": 185,
           "options": {
@@ -10047,7 +10084,7 @@
             "h": 6,
             "w": 10,
             "x": 3,
-            "y": 660
+            "y": 449
           },
           "id": 186,
           "options": {
@@ -10152,7 +10189,7 @@
             "h": 6,
             "w": 11,
             "x": 13,
-            "y": 660
+            "y": 449
           },
           "id": 187,
           "options": {
@@ -10230,6 +10267,728 @@
         "x": 0,
         "y": 38
       },
+      "id": 244,
+      "panels": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "description": "Resource pressure via PSI",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "decimals": 1,
+              "links": [],
+              "mappings": [],
+              "max": 1,
+              "min": 0,
+              "thresholds": {
+                "mode": "percentage",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "dark-yellow",
+                    "value": 70
+                  },
+                  {
+                    "color": "dark-red",
+                    "value": 90
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 4,
+            "x": 0,
+            "y": 87
+          },
+          "id": 243,
+          "options": {
+            "displayMode": "basic",
+            "legend": {
+              "calcs": [],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": false
+            },
+            "maxVizHeight": 300,
+            "minVizHeight": 10,
+            "minVizWidth": 0,
+            "namePlacement": "auto",
+            "orientation": "horizontal",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": true
+            },
+            "showUnfilled": true,
+            "sizing": "auto",
+            "text": {},
+            "valueMode": "color"
+          },
+          "pluginVersion": "12.4.11",
+          "targets": [
+            {
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "sum by(node) (rate(node_pressure_cpu_waiting_seconds_total[$__rate_interval]) * on (instance) group_left (node) instance:kube_node_role{role=~\"$noderole\"})",
+              "format": "table",
+              "instant": true,
+              "legendFormat": "__auto",
+              "range": false,
+              "refId": "A",
+              "step": 240,
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${DS_PROMETHEUS}"
+              }
+            }
+          ],
+          "title": "CPU Pressure",
+          "transformations": [
+            {
+              "id": "sortBy",
+              "options": {
+                "fields": {},
+                "sort": [
+                  {
+                    "desc": false,
+                    "field": "node"
+                  }
+                ]
+              }
+            }
+          ],
+          "type": "bargauge"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "description": "- **Waiting**: one task is blocked until its read finishes. The other three are computing in the meantime. The node is slower for that one task, but it is still productive.\n- **Stalled**: all four are blocked on the disk at once. The CPUs sit idle, not because there is nothing to do, but because everything that needs doing is stuck. That time is simply lost.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineStyle": {
+                  "fill": "solid"
+                },
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "showValues": false,
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "area"
+                }
+              },
+              "decimals": 1,
+              "links": [],
+              "mappings": [],
+              "max": 1,
+              "min": 0,
+              "thresholds": {
+                "mode": "percentage",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "dark-yellow",
+                    "value": 70
+                  },
+                  {
+                    "color": "dark-red",
+                    "value": 90
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 20,
+            "x": 4,
+            "y": 87
+          },
+          "id": 248,
+          "options": {
+            "legend": {
+              "calcs": [
+                "min",
+                "max",
+                "mean",
+                "lastNotNull"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Last *",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "mode": "single",
+              "sort": "none"
+            }
+          },
+          "pluginVersion": "12.4.11",
+          "targets": [
+            {
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "sum by(node) (rate(node_pressure_cpu_waiting_seconds_total[$__rate_interval]) * on (instance) group_left (node) instance:kube_node_role{role=~\"$noderole\"})",
+              "format": "time_series",
+              "instant": false,
+              "legendFormat": "{{node}} (waiting)",
+              "range": true,
+              "refId": "A",
+              "step": 240,
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${DS_PROMETHEUS}"
+              }
+            }
+          ],
+          "title": "CPU Pressure",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "description": "Resource pressure via PSI",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "decimals": 1,
+              "links": [],
+              "mappings": [],
+              "max": 1,
+              "min": 0,
+              "thresholds": {
+                "mode": "percentage",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "dark-yellow",
+                    "value": 70
+                  },
+                  {
+                    "color": "dark-red",
+                    "value": 90
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 4,
+            "x": 0,
+            "y": 95
+          },
+          "id": 246,
+          "options": {
+            "displayMode": "basic",
+            "legend": {
+              "calcs": [],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": false
+            },
+            "maxVizHeight": 300,
+            "minVizHeight": 10,
+            "minVizWidth": 0,
+            "namePlacement": "auto",
+            "orientation": "horizontal",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": true
+            },
+            "showUnfilled": true,
+            "sizing": "auto",
+            "text": {},
+            "valueMode": "color"
+          },
+          "pluginVersion": "12.4.11",
+          "targets": [
+            {
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "sum by(node) (rate(node_pressure_memory_waiting_seconds_total[$__rate_interval]) * on (instance) group_left (node) instance:kube_node_role{role=~\"$noderole\"})",
+              "format": "table",
+              "instant": true,
+              "legendFormat": "__auto",
+              "range": false,
+              "refId": "A",
+              "step": 240,
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${DS_PROMETHEUS}"
+              }
+            }
+          ],
+          "title": "Memory Pressure",
+          "transformations": [
+            {
+              "id": "sortBy",
+              "options": {
+                "fields": {},
+                "sort": [
+                  {
+                    "desc": false,
+                    "field": "node"
+                  }
+                ]
+              }
+            }
+          ],
+          "type": "bargauge"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "description": "- **Waiting**: one task is blocked until its read finishes. The other three are computing in the meantime. The node is slower for that one task, but it is still productive.\n- **Stalled**: all four are blocked on the disk at once. The CPUs sit idle, not because there is nothing to do, but because everything that needs doing is stuck. That time is simply lost.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineStyle": {
+                  "fill": "solid"
+                },
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "showValues": false,
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "area"
+                }
+              },
+              "decimals": 1,
+              "links": [],
+              "mappings": [],
+              "max": 1,
+              "min": 0,
+              "thresholds": {
+                "mode": "percentage",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "dark-yellow",
+                    "value": 70
+                  },
+                  {
+                    "color": "dark-red",
+                    "value": 90
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 20,
+            "x": 4,
+            "y": 95
+          },
+          "id": 249,
+          "options": {
+            "legend": {
+              "calcs": [
+                "min",
+                "max",
+                "mean",
+                "lastNotNull"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Last *",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "mode": "single",
+              "sort": "none"
+            }
+          },
+          "pluginVersion": "12.4.11",
+          "targets": [
+            {
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "sum by(node) (rate(node_pressure_memory_waiting_seconds_total[$__rate_interval]) * on (instance) group_left (node) instance:kube_node_role{role=~\"$noderole\"})",
+              "format": "time_series",
+              "instant": false,
+              "legendFormat": "{{node}} (watiting)",
+              "range": true,
+              "refId": "A",
+              "step": 240,
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${DS_PROMETHEUS}"
+              }
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${DS_PROMETHEUS}"
+              },
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "sum by(node) (rate(node_pressure_memory_stalled_seconds_total[$__rate_interval]) * on (instance) group_left (node) instance:kube_node_role{role=~\"$noderole\"})",
+              "format": "time_series",
+              "instant": false,
+              "legendFormat": "{{node}} (stalled)",
+              "range": true,
+              "refId": "B",
+              "step": 240
+            }
+          ],
+          "title": "Memory Pressure",
+          "type": "timeseries"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "description": "Resource pressure via PSI",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "thresholds"
+              },
+              "decimals": 1,
+              "links": [],
+              "mappings": [],
+              "max": 1,
+              "min": 0,
+              "thresholds": {
+                "mode": "percentage",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "dark-yellow",
+                    "value": 70
+                  },
+                  {
+                    "color": "dark-red",
+                    "value": 90
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 4,
+            "x": 0,
+            "y": 103
+          },
+          "id": 247,
+          "options": {
+            "displayMode": "basic",
+            "legend": {
+              "calcs": [],
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": false
+            },
+            "maxVizHeight": 300,
+            "minVizHeight": 10,
+            "minVizWidth": 0,
+            "namePlacement": "auto",
+            "orientation": "horizontal",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": true
+            },
+            "showUnfilled": true,
+            "sizing": "auto",
+            "text": {},
+            "valueMode": "color"
+          },
+          "pluginVersion": "12.4.11",
+          "targets": [
+            {
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "sum by(node) (rate(node_pressure_io_waiting_seconds_total[$__rate_interval]) * on (instance) group_left (node) instance:kube_node_role{role=~\"$noderole\"})",
+              "format": "table",
+              "instant": true,
+              "legendFormat": "__auto",
+              "range": false,
+              "refId": "A",
+              "step": 240,
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${DS_PROMETHEUS}"
+              }
+            }
+          ],
+          "title": "I/O Pressure",
+          "transformations": [
+            {
+              "id": "sortBy",
+              "options": {
+                "fields": {},
+                "sort": [
+                  {
+                    "desc": false,
+                    "field": "node"
+                  }
+                ]
+              }
+            }
+          ],
+          "type": "bargauge"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "description": "- **Waiting**: one task is blocked until its read finishes. The other three are computing in the meantime. The node is slower for that one task, but it is still productive.\n- **Stalled**: all four are blocked on the disk at once. The CPUs sit idle, not because there is nothing to do, but because everything that needs doing is stuck. That time is simply lost.",
+          "fieldConfig": {
+            "defaults": {
+              "color": {
+                "mode": "palette-classic"
+              },
+              "custom": {
+                "axisBorderShow": false,
+                "axisCenteredZero": false,
+                "axisColorMode": "text",
+                "axisLabel": "",
+                "axisPlacement": "auto",
+                "barAlignment": 0,
+                "barWidthFactor": 0.6,
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "gradientMode": "none",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "insertNulls": false,
+                "lineInterpolation": "smooth",
+                "lineStyle": {
+                  "fill": "solid"
+                },
+                "lineWidth": 1,
+                "pointSize": 5,
+                "scaleDistribution": {
+                  "type": "linear"
+                },
+                "showPoints": "never",
+                "showValues": false,
+                "spanNulls": false,
+                "stacking": {
+                  "group": "A",
+                  "mode": "none"
+                },
+                "thresholdsStyle": {
+                  "mode": "area"
+                }
+              },
+              "decimals": 1,
+              "links": [],
+              "mappings": [],
+              "max": 1,
+              "min": 0,
+              "thresholds": {
+                "mode": "percentage",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": 0
+                  },
+                  {
+                    "color": "dark-yellow",
+                    "value": 70
+                  },
+                  {
+                    "color": "dark-red",
+                    "value": 90
+                  }
+                ]
+              },
+              "unit": "percentunit"
+            },
+            "overrides": []
+          },
+          "gridPos": {
+            "h": 8,
+            "w": 20,
+            "x": 4,
+            "y": 103
+          },
+          "id": 250,
+          "options": {
+            "legend": {
+              "calcs": [
+                "min",
+                "max",
+                "mean",
+                "lastNotNull"
+              ],
+              "displayMode": "table",
+              "placement": "right",
+              "showLegend": true,
+              "sortBy": "Last *",
+              "sortDesc": true
+            },
+            "tooltip": {
+              "hideZeros": false,
+              "mode": "single",
+              "sort": "none"
+            }
+          },
+          "pluginVersion": "12.4.11",
+          "targets": [
+            {
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "sum by(node) (rate(node_pressure_io_waiting_seconds_total[$__rate_interval]) * on (instance) group_left (node) instance:kube_node_role{role=~\"$noderole\"})",
+              "format": "time_series",
+              "instant": false,
+              "legendFormat": "{{node}} (watiting)",
+              "range": true,
+              "refId": "A",
+              "step": 240,
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${DS_PROMETHEUS}"
+              }
+            },
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${DS_PROMETHEUS}"
+              },
+              "editorMode": "code",
+              "exemplar": false,
+              "expr": "sum by(node) (rate(node_pressure_io_stalled_seconds_total[$__rate_interval]) * on (instance) group_left (node) instance:kube_node_role{role=~\"$noderole\"})",
+              "format": "time_series",
+              "instant": false,
+              "legendFormat": "{{node}} (stalled)",
+              "range": true,
+              "refId": "B",
+              "step": 240
+            }
+          ],
+          "title": "I/O Pressure",
+          "type": "timeseries"
+        }
+      ],
+      "title": "Pressure",
+      "type": "row"
+    },
+    {
+      "collapsed": true,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 39
+      },
       "id": 225,
       "panels": [
         {
@@ -10266,6 +11025,7 @@
                   "type": "linear"
                 },
                 "showPoints": "never",
+                "showValues": false,
                 "spanNulls": false,
                 "stacking": {
                   "group": "A",
@@ -10276,12 +11036,14 @@
                 }
               },
               "decimals": 2,
+              "mappings": [],
               "min": 0,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "green"
+                    "color": "green",
+                    "value": 0
                   },
                   {
                     "color": "red",
@@ -10296,7 +11058,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 579
+            "y": 505
           },
           "id": 52,
           "options": {
@@ -10319,7 +11081,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "12.0.2",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -10370,6 +11132,7 @@
                   "type": "linear"
                 },
                 "showPoints": "never",
+                "showValues": false,
                 "spanNulls": false,
                 "stacking": {
                   "group": "A",
@@ -10380,13 +11143,15 @@
                 }
               },
               "decimals": 2,
+              "mappings": [],
               "max": 1,
               "min": 0,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "green"
+                    "color": "green",
+                    "value": 0
                   },
                   {
                     "color": "light-orange",
@@ -10406,7 +11171,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 713
+            "y": 512
           },
           "id": 194,
           "options": {
@@ -10429,7 +11194,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "12.0.2",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -10456,7 +11221,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 39
+        "y": 40
       },
       "id": 226,
       "panels": [
@@ -10494,6 +11259,7 @@
                   "type": "linear"
                 },
                 "showPoints": "never",
+                "showValues": false,
                 "spanNulls": false,
                 "stacking": {
                   "group": "A",
@@ -10504,12 +11270,14 @@
                 }
               },
               "decimals": 2,
+              "mappings": [],
               "min": 0,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "green"
+                    "color": "green",
+                    "value": 0
                   },
                   {
                     "color": "red",
@@ -10525,7 +11293,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 580
+            "y": 956
           },
           "id": 55,
           "options": {
@@ -10548,7 +11316,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "12.0.2",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -10599,6 +11367,7 @@
                   "type": "linear"
                 },
                 "showPoints": "never",
+                "showValues": false,
                 "spanNulls": false,
                 "stacking": {
                   "group": "A",
@@ -10609,13 +11378,15 @@
                 }
               },
               "decimals": 2,
+              "mappings": [],
               "max": 1,
               "min": 0,
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
                   {
-                    "color": "green"
+                    "color": "green",
+                    "value": 0
                   },
                   {
                     "color": "semi-dark-orange",
@@ -10635,7 +11406,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 666
+            "y": 963
           },
           "id": 195,
           "options": {
@@ -10658,7 +11429,7 @@
               "sort": "none"
             }
           },
-          "pluginVersion": "12.0.2",
+          "pluginVersion": "12.4.11",
           "targets": [
             {
               "datasource": {
@@ -10685,7 +11456,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 40
+        "y": 41
       },
       "id": 227,
       "panels": [
@@ -10753,7 +11524,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 581
+            "y": 1673
           },
           "id": 57,
           "options": {
@@ -10863,7 +11634,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 589
+            "y": 1681
           },
           "id": 198,
           "options": {
@@ -10975,7 +11746,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 597
+            "y": 1689
           },
           "id": 221,
           "options": {
@@ -11083,7 +11854,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 605
+            "y": 1697
           },
           "id": 199,
           "options": {
@@ -11189,7 +11960,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 612
+            "y": 1704
           },
           "id": 196,
           "options": {
@@ -11293,7 +12064,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 620
+            "y": 1712
           },
           "id": 56,
           "options": {
@@ -11397,7 +12168,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 628
+            "y": 1720
           },
           "id": 70,
           "options": {
@@ -11500,7 +12271,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 636
+            "y": 1728
           },
           "id": 71,
           "options": {
@@ -11603,7 +12374,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 644
+            "y": 1736
           },
           "id": 192,
           "options": {
@@ -11706,7 +12477,7 @@
             "h": 8,
             "w": 24,
             "x": 0,
-            "y": 652
+            "y": 1744
           },
           "id": 193,
           "options": {
@@ -11756,7 +12527,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 41
+        "y": 42
       },
       "id": 228,
       "panels": [
@@ -11827,7 +12598,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 220
+            "y": 1312
           },
           "id": 83,
           "options": {
@@ -11935,7 +12706,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 279
+            "y": 1371
           },
           "id": 54,
           "options": {
@@ -12043,7 +12814,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 286
+            "y": 1378
           },
           "id": 59,
           "options": {
@@ -12151,7 +12922,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 293
+            "y": 1385
           },
           "id": 60,
           "options": {
@@ -12256,7 +13027,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 300
+            "y": 1392
           },
           "id": 67,
           "options": {
@@ -12361,7 +13132,7 @@
             "h": 7,
             "w": 24,
             "x": 0,
-            "y": 307
+            "y": 1399
           },
           "id": 68,
           "options": {
@@ -12412,14 +13183,14 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 42
+        "y": 43
       },
       "id": 229,
       "panels": [
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "${datasource}"
           },
           "fieldConfig": {
             "defaults": {
@@ -12449,7 +13220,7 @@
             "h": 6,
             "w": 3,
             "x": 0,
-            "y": 221
+            "y": 1313
           },
           "id": 240,
           "options": {
@@ -12472,17 +13243,17 @@
           "pluginVersion": "12.4.11",
           "targets": [
             {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
               "editorMode": "code",
               "exemplar": false,
               "expr": "avg((1 - etcd_mvcc_db_total_size_in_use_in_bytes{job=~\".*etcd.*\"} / etcd_mvcc_db_total_size_in_bytes{job=~\".*etcd.*\"})) * 100",
               "instant": true,
               "legendFormat": "{{instance}}",
               "range": false,
-              "refId": "A",
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${DS_PROMETHEUS}"
-              }
+              "refId": "A"
             }
           ],
           "title": "Average etcd DB Fragmentation",
@@ -12491,7 +13262,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "${datasource}"
           },
           "fieldConfig": {
             "defaults": {
@@ -12554,7 +13325,7 @@
             "h": 6,
             "w": 6,
             "x": 3,
-            "y": 221
+            "y": 1313
           },
           "id": 241,
           "options": {
@@ -12573,15 +13344,15 @@
           "pluginVersion": "12.4.11",
           "targets": [
             {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
               "editorMode": "code",
               "expr": "label_replace((1 - etcd_mvcc_db_total_size_in_use_in_bytes{job=~\".*etcd.*\"} / etcd_mvcc_db_total_size_in_bytes{job=~\".*etcd.*\"}) * 100, \"host_ip\", \"$1\", \"instance\", \"([^:]+):.*\")\n* on (host_ip) group_left(node)\n  max by (host_ip, node) (kube_pod_info{namespace=\"kube-system\", pod=~\"etcd-.*\"})",
               "legendFormat": "{{node}}",
               "range": true,
-              "refId": "A",
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${DS_PROMETHEUS}"
-              }
+              "refId": "A"
             }
           ],
           "title": "etcd DB Fragmentation",
@@ -12590,7 +13361,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "${datasource}"
           },
           "fieldConfig": {
             "defaults": {
@@ -12653,7 +13424,7 @@
             "h": 6,
             "w": 7,
             "x": 9,
-            "y": 221
+            "y": 1313
           },
           "id": 242,
           "options": {
@@ -12672,15 +13443,15 @@
           "pluginVersion": "12.4.11",
           "targets": [
             {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
               "editorMode": "code",
               "expr": "label_replace(etcd_mvcc_db_total_size_in_use_in_bytes{job=~\".*etcd.*\"}, \"host_ip\", \"$1\", \"instance\", \"([^:]+):.*\")\n* on (host_ip) group_left(node)\n  max by (host_ip, node) (kube_pod_info{namespace=\"kube-system\", pod=~\"etcd-.*\"})",
               "legendFormat": "{{node}}",
               "range": true,
-              "refId": "A",
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${DS_PROMETHEUS}"
-              }
+              "refId": "A"
             }
           ],
           "title": "etcd DB Size (in use)",
@@ -12689,7 +13460,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "${datasource}"
           },
           "description": "It should stay low. Steady growth means the controllers aren't keeping up.",
           "fieldConfig": {
@@ -12752,7 +13523,7 @@
             "h": 6,
             "w": 8,
             "x": 16,
-            "y": 221
+            "y": 1313
           },
           "id": 239,
           "options": {
@@ -12771,15 +13542,15 @@
           "pluginVersion": "12.4.11",
           "targets": [
             {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
               "editorMode": "code",
               "expr": "sum by (name) (workqueue_depth{job=~\".*controller-manager.*\"}) > 1",
               "legendFormat": "__auto",
               "range": true,
-              "refId": "A",
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${DS_PROMETHEUS}"
-              }
+              "refId": "A"
             }
           ],
           "title": "Controller Work Queue",
@@ -12788,7 +13559,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "${datasource}"
           },
           "fieldConfig": {
             "defaults": {
@@ -12816,7 +13587,7 @@
             "h": 6,
             "w": 3,
             "x": 0,
-            "y": 227
+            "y": 1319
           },
           "id": 234,
           "options": {
@@ -12839,17 +13610,17 @@
           "pluginVersion": "12.4.11",
           "targets": [
             {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
               "editorMode": "code",
               "exemplar": false,
               "expr": "round(max(increase(etcd_server_leader_changes_seen_total[$__range])))",
               "instant": true,
               "legendFormat": "{{node}}",
               "range": false,
-              "refId": "A",
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${DS_PROMETHEUS}"
-              }
+              "refId": "A"
             }
           ],
           "title": "etcd Leader Changes",
@@ -12858,7 +13629,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "${datasource}"
           },
           "fieldConfig": {
             "defaults": {
@@ -12886,7 +13657,7 @@
             "h": 6,
             "w": 3,
             "x": 3,
-            "y": 227
+            "y": 1319
           },
           "id": 231,
           "options": {
@@ -12909,17 +13680,17 @@
           "pluginVersion": "12.4.11",
           "targets": [
             {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
               "editorMode": "code",
               "exemplar": false,
               "expr": "label_replace(etcd_server_is_leader == 1, \"host_ip\", \"$1\", \"instance\", \"([^:]+):.*\")\n* on (host_ip) group_left(node)\n  max by (host_ip, node) (kube_pod_info{namespace=\"kube-system\", pod=~\"etcd-.*\"})",
               "instant": true,
               "legendFormat": "{{node}}",
               "range": false,
-              "refId": "A",
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${DS_PROMETHEUS}"
-              }
+              "refId": "A"
             }
           ],
           "title": "Current etcd Leader",
@@ -12928,7 +13699,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "${datasource}"
           },
           "fieldConfig": {
             "defaults": {
@@ -12984,7 +13755,7 @@
             "h": 6,
             "w": 18,
             "x": 6,
-            "y": 227
+            "y": 1319
           },
           "id": 230,
           "options": {
@@ -13006,15 +13777,15 @@
           "pluginVersion": "12.4.11",
           "targets": [
             {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
               "editorMode": "code",
               "expr": "label_replace(etcd_server_is_leader, \"host_ip\", \"$1\", \"instance\", \"([^:]+):.*\")\n* on (host_ip) group_left(node)\n  max by (host_ip, node) (kube_pod_info{namespace=\"kube-system\", pod=~\"etcd-.*\"})",
               "legendFormat": "{{node}}",
               "range": true,
-              "refId": "A",
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${DS_PROMETHEUS}"
-              }
+              "refId": "A"
             }
           ],
           "title": "etcd Leader",
@@ -13023,7 +13794,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "${datasource}"
           },
           "fieldConfig": {
             "defaults": {
@@ -13051,7 +13822,7 @@
             "h": 6,
             "w": 3,
             "x": 0,
-            "y": 233
+            "y": 1325
           },
           "id": 237,
           "options": {
@@ -13074,17 +13845,17 @@
           "pluginVersion": "12.4.11",
           "targets": [
             {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
               "editorMode": "code",
               "exemplar": false,
               "expr": "sum by (name) (changes(leader_election_master_status{name=~\"kube-controller-manager\"}[$__range])) / 2",
               "instant": true,
               "legendFormat": "{{node}}",
               "range": false,
-              "refId": "A",
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${DS_PROMETHEUS}"
-              }
+              "refId": "A"
             }
           ],
           "title": "Kube Controller Leader Changes",
@@ -13093,7 +13864,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "${datasource}"
           },
           "fieldConfig": {
             "defaults": {
@@ -13121,7 +13892,7 @@
             "h": 6,
             "w": 3,
             "x": 3,
-            "y": 233
+            "y": 1325
           },
           "id": 232,
           "options": {
@@ -13144,17 +13915,17 @@
           "pluginVersion": "12.4.11",
           "targets": [
             {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
               "editorMode": "code",
               "exemplar": false,
               "expr": "label_replace(leader_election_master_status{name=~\"kube-controller-manager\"} == 1, \"host_ip\", \"$1\", \"instance\", \"([^:]+):.*\")\n* on (host_ip) group_left(node)\n  max by (host_ip, node) (kube_pod_info{namespace=\"kube-system\", pod=~\"etcd-.*\"})",
               "instant": true,
               "legendFormat": "{{node}}",
               "range": false,
-              "refId": "A",
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${DS_PROMETHEUS}"
-              }
+              "refId": "A"
             }
           ],
           "title": "Current Kube Controller Leader",
@@ -13163,7 +13934,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "${datasource}"
           },
           "fieldConfig": {
             "defaults": {
@@ -13219,7 +13990,7 @@
             "h": 6,
             "w": 18,
             "x": 6,
-            "y": 233
+            "y": 1325
           },
           "id": 235,
           "options": {
@@ -13241,15 +14012,15 @@
           "pluginVersion": "12.4.11",
           "targets": [
             {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
               "editorMode": "code",
               "expr": "label_replace(leader_election_master_status{name=~\"kube-controller-manager\"}, \"host_ip\", \"$1\", \"instance\", \"([^:]+):.*\")\n* on (host_ip) group_left(node)\n  max by (host_ip, node) (kube_pod_info{namespace=\"kube-system\", pod=~\"kube-controller-manager-.*\"})",
               "legendFormat": "{{node}}",
               "range": true,
-              "refId": "A",
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${DS_PROMETHEUS}"
-              }
+              "refId": "A"
             }
           ],
           "title": "Kube Controller Leader",
@@ -13258,7 +14029,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "${datasource}"
           },
           "fieldConfig": {
             "defaults": {
@@ -13286,7 +14057,7 @@
             "h": 6,
             "w": 3,
             "x": 0,
-            "y": 239
+            "y": 1331
           },
           "id": 238,
           "options": {
@@ -13309,17 +14080,17 @@
           "pluginVersion": "12.4.11",
           "targets": [
             {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
               "editorMode": "code",
               "exemplar": false,
               "expr": "sum by (name) (changes(leader_election_master_status{name=~\"kube-scheduler\"}[$__range])) / 2",
               "instant": true,
               "legendFormat": "{{node}}",
               "range": false,
-              "refId": "A",
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${DS_PROMETHEUS}"
-              }
+              "refId": "A"
             }
           ],
           "title": "Kube Scheduler Leader Changes",
@@ -13328,7 +14099,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "${datasource}"
           },
           "fieldConfig": {
             "defaults": {
@@ -13356,7 +14127,7 @@
             "h": 6,
             "w": 3,
             "x": 3,
-            "y": 239
+            "y": 1331
           },
           "id": 233,
           "options": {
@@ -13379,17 +14150,17 @@
           "pluginVersion": "12.4.11",
           "targets": [
             {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
               "editorMode": "code",
               "exemplar": false,
               "expr": "label_replace(leader_election_master_status{name=~\"kube-scheduler\"} == 1, \"host_ip\", \"$1\", \"instance\", \"([^:]+):.*\")\n* on (host_ip) group_left(node)\n  max by (host_ip, node) (kube_pod_info{namespace=\"kube-system\", pod=~\"etcd-.*\"})",
               "instant": true,
               "legendFormat": "{{node}}",
               "range": false,
-              "refId": "A",
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${DS_PROMETHEUS}"
-              }
+              "refId": "A"
             }
           ],
           "title": "Current Kube Scheduler Leader",
@@ -13398,7 +14169,7 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
+            "uid": "${datasource}"
           },
           "fieldConfig": {
             "defaults": {
@@ -13454,7 +14225,7 @@
             "h": 6,
             "w": 18,
             "x": 6,
-            "y": 239
+            "y": 1331
           },
           "id": 236,
           "options": {
@@ -13476,15 +14247,15 @@
           "pluginVersion": "12.4.11",
           "targets": [
             {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "${datasource}"
+              },
               "editorMode": "code",
               "expr": "label_replace(leader_election_master_status{name=~\"kube-scheduler\"}, \"host_ip\", \"$1\", \"instance\", \"([^:]+):.*\")\n* on (host_ip) group_left(node)\n  max by (host_ip, node) (kube_pod_info{namespace=\"kube-system\", pod=~\"kube-scheduler-.+\"})",
               "legendFormat": "{{node}}",
               "range": true,
-              "refId": "A",
-              "datasource": {
-                "type": "prometheus",
-                "uid": "${DS_PROMETHEUS}"
-              }
+              "refId": "A"
             }
           ],
           "title": "Kube Scheduler Leader",
@@ -13511,7 +14282,7 @@
         "allowCustomValue": true,
         "current": {
           "text": "",
-          "value": "${DS_PROMETHEUS}",
+          "value": "${DS_PROMETHEUS-CERBERUS}",
           "selected": true
         },
         "includeAll": false,
@@ -13634,6 +14405,6 @@
   "timezone": "browser",
   "title": "Standard Cluster Monitoring",
   "uid": "ozk-std-clstr-mon",
-  "version": 114,
+  "version": 115,
   "weekStart": ""
 }
