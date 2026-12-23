@@ -8,23 +8,21 @@ spec:
     rules:
     - record: instance:kube_node_role
       expr: |-
-        topk by (node) (1,
-          ## Workaround: There is a limitation of the topk() function when multiple series within a group have the same highest value, the function arbitrarily selects one, leading to inconsistent results.
-          ## Query that introduces a temporary priority multiplier (e.g., * 2) on the desired role and uses max by (node, role) to force the desired label set to win and be returned.
-          max by (node, role) (
-            (kube_node_role{role="control-plane"} * 2) 
-            OR 
-            (kube_node_role{role!="control-plane"} * 1)
+        ## Exactly one role per node. Priority: control-plane > any custom role > worker
+        ## Note: If a node has multiple custom roles, they have the same priority and topk() selects one arbitrarily. Give them different weights if needed.
+        group by (node, role) (
+          topk by (node) (1,
+            max by (node, role) (
+              kube_node_role{role="control-plane"} * 3
+              or
+              kube_node_role{role!~"control-plane|worker"} * 2
+              or
+              kube_node_role{role="worker"} * 1
+            )
           )
-          /
-          max by (node, role) (
-            (kube_node_role{role="control-plane"} * 2) 
-            OR 
-            (kube_node_role{role!="control-plane"} * 1)
-          )
-          * on(node) group_left(instance)
-          label_replace(node_uname_info, "node", "$1", "nodename", "(.*)")
         )
+        * on(node) group_left(instance)
+        label_replace(node_uname_info, "node", "$1", "nodename", "(.*)")
   - name: cpu
     rules:
     - record: node_cpu_seconds_total:sum_rate5m
